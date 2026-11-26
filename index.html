@@ -7,18 +7,22 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg-1: #fdf7ef;
-    --bg-2: #f2e7d4;
-    --bg-3: #e8d9c2;
-    --surface: #ffffff;
-    --surface-hover: #faf6f0;
-    --accent: #c63825;
-    --accent-glow: rgba(198, 56, 37, 0.22);
-    --secondary: #a9cbe1;
-    --secondary-dark: #5a87a3;
-    --text: #2a2620;
-    --muted: #7a7168;
-    --border: #ecdfcd;
+    /* ТЁМНАЯ ТЕМА: чёрный + тёплый тёмно-зелёный */
+    --bg-1: #0a0d0b;
+    --bg-2: #0f1410;
+    --bg-3: #151b16;
+    --surface: #161c17;
+    --surface-hover: #1e2520;
+
+    --accent: #7ba05b;              /* тёплый тёмно-зелёный (оливково-лесной) */
+    --accent-bright: #92b871;       /* для ховера */
+    --accent-glow: rgba(123, 160, 91, 0.35);
+    --gold: #d4a430;                /* тёплое золото для SS */
+
+    --text: #e8e6e0;                /* тёплый off-white */
+    --muted: #8a9088;               /* приглушённый тёплый серый */
+    --border: #2a3328;              /* тёмная зелёная рамка */
+
     --font-main: 'Barlow', 'DIN PT', 'DIN Alternate', -apple-system, sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -32,14 +36,8 @@
   }
   .app{width:100%;max-width:960px}
 
-  /* ЭКРАНЫ */
-  #startView, #quizView, #selectView { display: none; }
-  #startView.active, #quizView.active, #selectView.active { display: block; }
-  #analyzingView { display: none; }
-  #analyzingView.active {
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    min-height: 60vh; gap: 24px;
-  }
+  /* Все экраны по умолчанию скрыты */
+  #startView, #quizView, #selectView, #analyzingView, #resultView { display: none; }
 
   /* СТАРТ */
   #startView h1, #selectView h1 {
@@ -47,7 +45,7 @@
     letter-spacing:-.02em; text-transform:uppercase; color: var(--text);
   }
   #startView h1 span, #selectView h1 span {
-    color: var(--accent); text-shadow: 0 0 20px var(--accent-glow);
+    color: var(--accent); text-shadow: 0 0 24px var(--accent-glow);
   }
   .sub{
     text-align:center;color:var(--muted);margin:10px auto 32px;
@@ -60,12 +58,12 @@
     letter-spacing:1px;
   }
   .btn-primary{
-    background: var(--accent); color:#fff;
+    background: var(--accent); color:#0a0d0b;
     box-shadow: 0 8px 24px -8px var(--accent-glow);
   }
   .btn-primary:hover{
-    background: #ab2f1f; transform: translateY(-2px);
-    box-shadow: 0 12px 30px -8px var(--accent-glow);
+    background: var(--accent-bright); transform: translateY(-2px);
+    box-shadow: 0 12px 32px -8px var(--accent-glow);
   }
   .btn-ghost{background:var(--surface);color:var(--text);border:1.5px solid var(--border)}
   .btn-ghost:hover{border-color:var(--accent);color:var(--accent);background:var(--surface-hover)}
@@ -107,7 +105,7 @@
     border: 1.5px solid var(--border);
     border-radius: 20px;
     padding: 32px 28px;
-    box-shadow: 0 10px 40px -10px rgba(80,60,40,.12);
+    box-shadow: 0 20px 50px -20px rgba(0,0,0,.6);
   }
   .quiz-card.slide-out{ animation: slideOut .22s ease forwards; }
   .quiz-card.slide-in { animation: slideIn .38s cubic-bezier(.2,1.2,.4,1); }
@@ -119,12 +117,13 @@
     font-weight: 700; line-height: 1.35;
     margin-bottom: 24px; letter-spacing: -.01em; color: var(--text);
   }
-  .quiz-answers{ display: flex; flex-direction: column; gap: 12px; }
+  .quiz-answers{ display: flex; flex-direction: column; gap: 10px; }
   .quiz-answer{
-    display: flex; align-items: center; gap: 14px;
-    background: var(--surface);
+    display: block;
+    background: var(--bg-2);
     border: 1.5px solid var(--border);
-    border-radius: 12px;
+    border-left: 3px solid var(--border);
+    border-radius: 10px;
     padding: 16px 20px;
     color: var(--text);
     font-family: inherit; font-size: 15px; font-weight: 500;
@@ -132,32 +131,29 @@
     transition: .2s;
   }
   .quiz-answer:hover{
-    border-color: var(--accent);
+    border-color: var(--border);
+    border-left-color: var(--accent);
     background: var(--surface-hover);
-    transform: translateX(4px);
+    transform: translateX(6px);
     box-shadow: 0 6px 20px -8px var(--accent-glow);
-  }
-  .quiz-answer .letter{
-    width: 28px; height: 28px; flex-shrink: 0;
-    border-radius: 50%;
-    background: var(--bg-2);
-    border: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: center;
-    font-weight: 800; color: var(--accent); font-size: 12px;
-    transition: .2s;
-  }
-  .quiz-answer:hover .letter{
-    background: var(--accent); color: #fff; border-color: var(--accent);
+    color: var(--text);
   }
 
   /* АНАЛИЗ */
+  #analyzingView {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+    gap: 24px;
+  }
   .spinner{
     width: 64px; height: 64px;
     border: 3px solid var(--border);
     border-top-color: var(--accent);
     border-radius: 50%;
     animation: spin 1s linear infinite;
-    box-shadow: 0 0 24px var(--accent-glow);
+    box-shadow: 0 0 28px var(--accent-glow);
   }
   @keyframes spin{ to{ transform: rotate(360deg); } }
   .analyzing-text{
@@ -183,22 +179,24 @@
     border:1.5px solid var(--border);border-radius:16px;
     padding:24px 16px;cursor:pointer;text-align:center;color:inherit;font-family:inherit;
     transition:.25s ease;
-    box-shadow: 0 4px 12px rgba(80,60,40,0.05);
   }
   .hero-tile:hover{
     border-color:var(--accent);transform:translateY(-4px);
     background: var(--surface-hover);
-    box-shadow:0 12px 30px -10px var(--accent-glow);
+    box-shadow:0 14px 32px -12px var(--accent-glow);
   }
   .hero-tile .emoji{font-size:44px;display:block;margin-bottom:12px;}
   .hero-tile h3{font-size:16px;font-weight:600;margin-bottom:6px;letter-spacing:.5px;color:var(--text)}
   .hero-tile p{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:500}
 
   /* РЕЗУЛЬТАТ */
-  .result{display:none;flex-direction:column;align-items:center;gap:24px}
-  .result.show{display:flex}
+  #resultView {
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
 
-  /* === FUSION (две карточки -> слияние) === */
+  /* FUSION (две карточки -> слияние) */
   .fusion-stage{
     display: none;
     position: relative;
@@ -219,7 +217,7 @@
     border-radius: 16px;
     padding: 24px 16px;
     text-align: center;
-    box-shadow: 0 8px 30px -10px rgba(80,60,40,.15);
+    box-shadow: 0 20px 40px -15px rgba(0,0,0,.7);
     transform: translate(-50%, -50%) translateX(-150px);
     opacity: 0;
     animation: fuseCardIn 0.5s ease forwards;
@@ -229,11 +227,9 @@
     transform: translate(-50%, -50%) translateX(150px);
     animation-delay: 0.15s;
   }
-  @keyframes fuseCardIn {
-    to { opacity: 1; }
-  }
+  @keyframes fuseCardIn { to { opacity: 1; } }
   .fusion-emoji{ font-size: 56px; display: block; margin-bottom: 12px; line-height: 1; }
-  .fusion-name{ font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; display: block; line-height: 1.2; margin-bottom: 6px; }
+  .fusion-name{ font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; display: block; line-height: 1.2; margin-bottom: 6px; color: var(--text); }
   .fusion-arch{ font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; font-weight: 500; display: block; }
 
   .fusion-stage.merging .fusion-card-full:first-of-type{
@@ -255,7 +251,7 @@
     top: 50%; left: 50%;
     width: 20px; height: 20px;
     border-radius: 50%;
-    background: radial-gradient(circle, var(--accent) 0%, rgba(198,56,37,0.5) 40%, transparent 70%);
+    background: radial-gradient(circle, var(--accent) 0%, rgba(123,160,91,0.5) 40%, transparent 70%);
     transform: translate(-50%, -50%);
     animation: burst 0.7s cubic-bezier(.2,.6,.4,1) forwards;
     pointer-events: none;
@@ -266,13 +262,13 @@
     100% { width: 560px; height: 560px; opacity: 0; }
   }
 
-  /* === ОСНОВНАЯ КАРТОЧКА === */
+  /* КАРТОЧКА */
   .hero-card{
     width:360px;max-width:100%;
-    background: linear-gradient(180deg, #ffffff 0%, #fbf7f2 100%);
+    background: linear-gradient(180deg, var(--surface) 0%, #0f1410 100%);
     border-radius:20px;padding:30px 24px 24px;
     border:1px solid var(--border);
-    box-shadow: 0 20px 50px -10px rgba(80,60,40,0.15), 0 0 0 1px rgba(255,255,255,0.6) inset;
+    box-shadow: 0 25px 60px -15px rgba(0,0,0,0.9), 0 0 0 1px rgba(255,255,255,0.02) inset;
     position:relative;overflow:hidden;
     display: none;
   }
@@ -297,23 +293,49 @@
   }
   .rank-badge{
     position:absolute;top:20px;right:20px;z-index:2;
-    background:#fff;
+    background:var(--bg-1);
     border:1.5px solid var(--border);border-radius:8px;
-    padding:6px 12px;color:var(--accent);
-    font-weight:800;font-size:20px;line-height:1;
-    box-shadow: 0 4px 12px var(--accent-glow);
+    padding:6px 10px;color:var(--accent);
+    font-weight:800;font-size:18px;line-height:1;
+    box-shadow: 0 4px 14px var(--accent-glow);
     display:flex;flex-direction:column;align-items:center;gap:4px;
   }
   .rank-badge small{font-size:9px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
 
+  /* Портрет (общий контейнер) */
   .portrait{
     width:120px;height:120px;margin:10px auto 20px;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;font-size:64px;
-    background:var(--surface);
+    display:flex;align-items:center;justify-content:center;
+    background:var(--bg-1);
     border:2px solid var(--accent);
-    box-shadow: 0 0 30px var(--accent-glow), inset 0 0 20px rgba(198, 56, 37, 0.05);
+    box-shadow: 0 0 32px var(--accent-glow), inset 0 0 22px rgba(123, 160, 91, 0.08);
     position:relative;z-index:1;
+    overflow:hidden;
   }
+  /* Обычный (одиночный) портрет */
+  .portrait .single-emoji {
+    font-size: 64px;
+    line-height: 1;
+  }
+  /* Гибрид: два слоя, второй как фон */
+  .portrait .bg-emoji {
+    position: absolute;
+    font-size: 130px;
+    line-height: 1;
+    opacity: 0.22;
+    filter: grayscale(50%) blur(1px);
+    transform: rotate(-15deg) translate(8px, 8px);
+    pointer-events: none;
+    user-select: none;
+  }
+  .portrait .fg-emoji {
+    position: relative;
+    font-size: 62px;
+    line-height: 1;
+    z-index: 1;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.8));
+  }
+
   .hero-name{text-align:center;font-size:24px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;position:relative;z-index:1;color:var(--text)}
   .hero-role{
     text-align:center;color:var(--accent);font-size:13px;margin-top:6px;margin-bottom:24px;
@@ -334,6 +356,7 @@
     font-size:14px;color:var(--muted);line-height:1.6;text-align:center;
     padding:18px 6px 0;border-top:1px solid var(--border);position:relative;z-index:1;
   }
+  .hero-desc b { color: var(--text); font-weight: 600; }
   .card-footer{
     text-align:center;color:var(--accent);font-size:10px;margin-top:16px;
     letter-spacing:2px;text-transform:uppercase;font-weight:600;position:relative;z-index:1;
@@ -343,7 +366,6 @@
     display:flex;align-items:center;gap:12px;
     background:var(--surface);border:1px solid var(--border);
     padding:12px 20px;border-radius:12px;font-size:13px;color:var(--muted);max-width:360px;font-weight:500;
-    box-shadow: 0 4px 12px rgba(80,60,40,0.05);
   }
   .screenshot-tip .icon{font-size:20px;color:var(--accent)}
 
@@ -354,21 +376,21 @@
 <div class="app">
 
   <!-- СТАРТ -->
-  <div id="startView" class="active">
+  <div id="startView">
     <h1>Узнай своего <span>героя</span></h1>
-    <p class="sub">7 вопросов - и мы скажем, кто ты в команде Лаки!</p>
+    <p class="sub">8 вопросов, и мы скажем, кто ты в команде Лаки!</p>
     <div class="actions">
-      <button class="btn btn-primary" id="startBtn">Начать тест →</button>
+      <button class="btn btn-primary" id="startBtn" type="button">Начать тест →</button>
     </div>
     <div class="manual-link">
-      <button class="link-btn" id="manualBtn">или выбрать героя вручную</button>
+      <button class="link-btn" id="manualBtn" type="button">или выбрать героя вручную</button>
     </div>
   </div>
 
   <!-- КВИЗ -->
   <div id="quizView">
     <div class="quiz-header">
-      <div class="quiz-counter">Вопрос <span id="qNum">1</span> из <span id="qTotal">7</span></div>
+      <div class="quiz-counter">Вопрос <span id="qNum">1</span> из <span id="qTotal">8</span></div>
       <div class="quiz-progress"><div class="quiz-progress-fill" id="progressFill"></div></div>
     </div>
     <div class="quiz-card" id="quizCard">
@@ -384,9 +406,9 @@
   </div>
 
   <!-- РЕЗУЛЬТАТ -->
-  <div class="result" id="resultView">
+  <div id="resultView">
 
-    <!-- FUSION STAGE: две карточки, слияние -->
+    <!-- FUSION STAGE -->
     <div class="fusion-stage" id="fusionStage">
       <div class="fusion-card-full">
         <span class="fusion-emoji" id="fusionEmojiA"></span>
@@ -400,7 +422,7 @@
       </div>
     </div>
 
-    <!-- ГИБРИДНАЯ / ОБЫЧНАЯ КАРТОЧКА -->
+    <!-- ОСНОВНАЯ КАРТОЧКА -->
     <div class="hero-card" id="heroCard">
       <div class="rank-badge" id="rankBadge"></div>
       <div class="portrait" id="portrait"></div>
@@ -412,7 +434,7 @@
     </div>
 
     <div class="actions">
-      <button class="btn btn-ghost" id="againBtn">← Пройти заново</button>
+      <button class="btn btn-ghost" id="againBtn" type="button">← Пройти заново</button>
     </div>
     <div class="screenshot-tip">
       <span class="icon">📸</span>
@@ -422,7 +444,7 @@
 
   <!-- РУЧНОЙ ВЫБОР -->
   <div id="selectView">
-    <button class="back-link" id="backFromSelect">← Назад к тесту</button>
+    <button class="back-link" id="backFromSelect" type="button">← Назад к тесту</button>
     <h1>Выбери своего <span>героя</span></h1>
     <p class="sub">У каждого свой характер, стиль и ранг. Выбери своего бойца для помощи Лаки!</p>
     <div class="grid" id="grid"></div>
@@ -459,6 +481,24 @@ const heroes = [
     stats:{'Сила':3,'Ум':10,'Харизма':10,'Скорость':5} },
 ];
 
+const hybridTexts = {
+  'bard_rogue': 'Шоумен и авантюрист. Хаос, драйв и полный зал.',
+  'bard_seer': 'Вдохновляющий оратор с чутьём на правду.',
+  'bard_tinker': 'Креативный хаос. Генератор идей и вдохновения.',
+  'bard_warrior': 'Душа компании с железной дисциплиной.',
+  'bard_diplomat': 'Прирожденный лидер. Убедит кого угодно и когда угодно.',
+  'rogue_seer': 'Скрытный стратег. Играет на опережение.',
+  'rogue_tinker': 'Архитектор хаоса. Соберет шедевр из ничего за 5 минут.',
+  'rogue_warrior': 'Дерзкий исполнитель. Сносит преграды на своем пути.',
+  'rogue_diplomat': 'Мастер переговоров. Обойдет любые правила.',
+  'seer_tinker': 'Гениальный аналитик. Видит суть и создает будущее.',
+  'seer_warrior': 'Хладнокровный тактик. Просчитывает каждый шаг.',
+  'seer_diplomat': 'Мудрый наставник. Читает людей как открытую книгу.',
+  'tinker_warrior': 'Технический директор. Воплощает идеи в жизнь.',
+  'tinker_diplomat': 'Инновационный менеджер. Продаст любую идею.',
+  'warrior_diplomat': 'Командир. Ведет за собой и решает любые конфликты.'
+};
+
 const questions = [
   { q: 'Тебе дали задачу без деталей. Первое, что ты делаешь:',
     answers: [
@@ -469,17 +509,17 @@ const questions = [
     ] },
   { q: 'Дедлайн через час. Ты:',
     answers: [
-      { text: 'Спокоен, всё сдал ещё вчера',                  scores: { warrior: 2, seer: 1 } },
+      { text: 'Спокоен, всё сдал ещё вчера',                  scores: { warrior: 2 } },
       { text: 'Только проснулся, но уже в потоке',             scores: { rogue: 3 } },
-      { text: 'Держу три таба параллельно. Успеваю везде!',    scores: { bard: 3 } },
+      { text: 'Держу три дела параллельно и успеваю везде',    scores: { bard: 3 } },
       { text: 'Звоню заказчику и пересобираю договорённости',  scores: { diplomat: 3 } },
     ] },
   { q: 'Тебя зовут в новый проект. Первый вопрос:',
     answers: [
-      { text: '«А что мы вообще делаем и зачем?»',       scores: { seer: 2, warrior: 1 } },
+      { text: '«А что мы вообще делаем и зачем?»',       scores: { seer: 2 } },
       { text: '«А кто в команде?»',                       scores: { bard: 2, diplomat: 1 } },
       { text: '«А что если сделать вот так?»',            scores: { tinker: 3 } },
-      { text: '«Когда сдавать и что от меня нужно?»',     scores: { warrior: 2, rogue: 1 } },
+      { text: '«Когда сдавать и что от меня нужно?»',     scores: { rogue: 2, warrior: 1 } },
     ] },
   { q: 'Где ты ловишь лучшие идеи?',
     answers: [
@@ -491,9 +531,9 @@ const questions = [
   { q: 'На планёрке ты:',
     answers: [
       { text: 'Веду встречу и держу тайминг',        scores: { warrior: 3 } },
-      { text: 'Задаю неудобные вопросы',              scores: { seer: 3 } },
+      { text: 'Задаю вопросы',              scores: { seer: 3 } },
       { text: 'Шучу, разряжаю обстановку',            scores: { bard: 3 } },
-      { text: 'Молчу, но всё записываю',              scores: { tinker: 2, rogue: 1 } },
+      { text: 'Молчу, но всё записываю',              scores: { rogue: 2, tinker: 1 } },
     ] },
   { q: 'Что тебя выматывает сильнее всего?',
     answers: [
@@ -502,38 +542,59 @@ const questions = [
       { text: 'Недоговорённости и молчание',           scores: { bard: 2, diplomat: 1 } },
       { text: 'Когда всё решают без тебя',             scores: { seer: 3 } },
     ] },
-  { q: 'Идеальный проект — это…',
+  { q: 'Идеальный проект - это…',
     answers: [
-      { text: 'Всё по плану, всё вовремя',             scores: { warrior: 2, seer: 1 } },
-      { text: 'Хаос, но зато живой и с драйвом',       scores: { rogue: 2, bard: 1 } },
+      { text: 'Всё по плану, всё вовремя',             scores: { warrior: 2 } },
+      { text: 'Хаос, но зато живой и с драйвом',       scores: { rogue: 3, bard: 1 } },
       { text: 'Свобода делать что угодно и как угодно',scores: { tinker: 3 } },
       { text: 'Большая команда, где всё обсудили',     scores: { diplomat: 3 } },
     ] },
+  { q: 'Твой стиль общения с командой:',
+    answers: [
+      { text: 'Пишу чёткие ТЗ и слежу за сроками',     scores: { tinker: 2, warrior: 1 } },
+      { text: 'Общаюсь, шучу, вдохновляю',             scores: { bard: 3 } },
+      { text: 'Слушаю больше, чем говорю',             scores: { seer: 2, diplomat: 1 } },
+      { text: 'Соединяю людей и разруливаю конфликты', scores: { diplomat: 2 } },
+    ] },
 ];
 
+/* ========== СОСТОЯНИЕ ========== */
 const state = { currentQ: 0, totals: {} };
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
-/* ========== НАВИГАЦИЯ ========== */
-function showView(id) {
-  ['startView', 'quizView', 'analyzingView', 'selectView'].forEach(v => {
+/* ========== ПЕРЕКЛЮЧЕНИЕ ЭКРАНОВ ========== */
+const ALL_VIEWS = ['startView', 'quizView', 'analyzingView', 'selectView', 'resultView'];
+
+function showOnly(id) {
+  ALL_VIEWS.forEach(v => {
     const el = document.getElementById(v);
-    if (el) el.classList.toggle('active', v === id);
+    if (!el) return;
+    if (v === id) {
+      el.style.display = (v === 'resultView' || v === 'analyzingView') ? 'flex' : 'block';
+    } else {
+      el.style.display = 'none';
+    }
   });
-  document.getElementById('resultView').classList.remove('show');
 }
 
-document.getElementById('startBtn').onclick = () => {
+/* ========== СТАРТ ========== */
+showOnly('startView');
+
+document.getElementById('startBtn').addEventListener('click', () => {
   state.currentQ = 0;
   state.totals = {};
-  showView('quizView');
+  showOnly('quizView');
   renderQuestion();
-};
-document.getElementById('manualBtn').onclick = () => {
-  showView('selectView');
+});
+
+document.getElementById('manualBtn').addEventListener('click', () => {
+  showOnly('selectView');
   renderGrid();
-};
-document.getElementById('backFromSelect').onclick = () => showView('startView');
+});
+
+document.getElementById('backFromSelect').addEventListener('click', () => {
+  showOnly('startView');
+});
 
 /* ========== КВИЗ ========== */
 function renderQuestion() {
@@ -546,11 +607,12 @@ function renderQuestion() {
 
   const answersEl = document.getElementById('quizAnswers');
   answersEl.innerHTML = '';
-  q.answers.forEach((ans, i) => {
+  q.answers.forEach((ans) => {
     const btn = document.createElement('button');
+    btn.type = 'button';
     btn.className = 'quiz-answer';
-    btn.innerHTML = `<span class="letter">${['А','Б','В','Г'][i]}</span><span>${ans.text}</span>`;
-    btn.onclick = () => pickAnswer(ans);
+    btn.textContent = ans.text;
+    btn.addEventListener('click', () => pickAnswer(ans));
     answersEl.appendChild(btn);
   });
 }
@@ -566,11 +628,10 @@ async function pickAnswer(ans) {
   await wait(220);
 
   if (state.currentQ >= questions.length) {
-    showView('analyzingView');
+    showOnly('analyzingView');
     await wait(1400);
-    document.getElementById('analyzingView').classList.remove('active');
-    document.getElementById('resultView').classList.add('show');
-    await showResult();
+    showOnly('resultView');
+    await renderResult();
   } else {
     renderQuestion();
     card.classList.remove('slide-out');
@@ -599,17 +660,15 @@ function computeResult() {
   return { hero: top.hero, secondHero: second.hero, isHybrid, topPct, secondPct };
 }
 
-async function showResult() {
+async function renderResult() {
   const { hero, secondHero, isHybrid, topPct, secondPct } = computeResult();
   const card = document.getElementById('heroCard');
   const fusionStage = document.getElementById('fusionStage');
 
-  // Сброс
   card.classList.remove('active', 'post-merge');
   fusionStage.classList.remove('active', 'merging');
 
   if (isHybrid) {
-    // Заполняем две карточки для слияния
     document.getElementById('fusionEmojiA').textContent = hero.emoji;
     document.getElementById('fusionNameA').textContent = hero.name;
     document.getElementById('fusionArchA').textContent = hero.archetype;
@@ -619,11 +678,11 @@ async function showResult() {
     document.getElementById('fusionArchB').textContent = secondHero.archetype;
 
     fusionStage.classList.add('active');
-    void fusionStage.offsetWidth; // перезапуск анимации
-    await wait(1200);              // даём посмотреть на двух героев
+    void fusionStage.offsetWidth;
+    await wait(1200);
 
     fusionStage.classList.add('merging');
-    await wait(650);               // слияние
+    await wait(650);
 
     fusionStage.classList.remove('active', 'merging');
     renderHybridCard(hero, secondHero, topPct, secondPct);
@@ -633,7 +692,6 @@ async function showResult() {
     card.classList.add('active');
   }
 
-  // Перезапуск анимации карточки
   card.style.animation = 'none';
   void card.offsetWidth;
   card.style.animation = '';
@@ -643,37 +701,32 @@ async function showResult() {
 function renderCard(hero) {
   const card = document.getElementById('heroCard');
 
-  // Ранг
-  let rankColor = '#8a8178';
-  if (hero.rank === 'SS') rankColor = '#b78a1d';
+  let rankColor = 'var(--muted)';
+  if (hero.rank === 'SS') rankColor = 'var(--gold)';
   if (hero.rank === 'S')  rankColor = 'var(--accent)';
 
   const badge = document.getElementById('rankBadge');
   badge.innerHTML = `${hero.rank}<small>${hero.rankLabel}</small>`;
   badge.style.color = rankColor;
-  badge.style.borderColor = rankColor === '#8a8178' ? 'var(--border)' : rankColor;
-  badge.style.boxShadow = `0 4px 12px ${hero.rank === 'SS' ? 'rgba(183,138,29,0.2)' : 'var(--accent-glow)'}`;
+  badge.style.borderColor = rankColor === 'var(--muted)' ? 'var(--border)' : rankColor;
+  badge.style.boxShadow = `0 4px 14px ${hero.rank === 'SS' ? 'rgba(212, 164, 48, 0.3)' : 'var(--accent-glow)'}`;
+  badge.style.fontSize = '20px';
 
-  // Портрет — сброс на один эмодзи
+  // Портрет — один эмодзи
   const portrait = document.getElementById('portrait');
-  portrait.innerHTML = '';
-  portrait.textContent = hero.emoji;
-  portrait.style.gap = '0';
+  portrait.innerHTML = `<span class="single-emoji">${hero.emoji}</span>`;
 
-  // Имя
   const nameEl = document.getElementById('heroName');
   nameEl.textContent = hero.name;
   nameEl.style.fontSize = '';
   nameEl.style.lineHeight = '';
 
-  // Архетип
   const roleEl = document.getElementById('heroRole');
   roleEl.textContent = hero.archetype;
   roleEl.style.fontSize = '';
   roleEl.style.letterSpacing = '';
   roleEl.style.marginBottom = '';
 
-  // Статы
   const statsEl = document.getElementById('stats');
   statsEl.innerHTML = '';
   Object.entries(hero.stats).forEach(([label, value], i) => {
@@ -686,10 +739,8 @@ function renderCard(hero) {
     statsEl.appendChild(row);
   });
 
-  // Описание
   document.getElementById('heroDesc').textContent = hero.desc;
 
-  // Футер
   const stars = { 'SS': 5, 'S': 4, 'A': 3 }[hero.rank] || 0;
   document.getElementById('cardFooter').textContent =
     ('★ '.repeat(stars)).trim() + ' · МОЙ СОЮЗНИК · 2026';
@@ -699,34 +750,30 @@ function renderCard(hero) {
 function renderHybridCard(hero, secondHero, topPct, secondPct) {
   const card = document.getElementById('heroCard');
 
-  // Ранг — оба
   const badge = document.getElementById('rankBadge');
-  badge.innerHTML = `${hero.rank}/${secondHero.rank}<small>гибрид</small>`;
+  badge.innerHTML = `${hero.rank}+${secondHero.rank}<small>гибрид</small>`;
   badge.style.color = 'var(--accent)';
   badge.style.borderColor = 'var(--accent)';
-  badge.style.boxShadow = '0 4px 12px var(--accent-glow)';
+  badge.style.boxShadow = '0 4px 14px var(--accent-glow)';
+  badge.style.fontSize = '14px';
 
-  // Портрет — два эмодзи
+  // Портрет: второй герой как фон, первый на переднем плане
   const portrait = document.getElementById('portrait');
   portrait.innerHTML = `
-    <span style="font-size:44px;line-height:1">${hero.emoji}</span>
-    <span style="font-size:44px;line-height:1">${secondHero.emoji}</span>`;
-  portrait.style.gap = '2px';
+    <span class="bg-emoji">${secondHero.emoji}</span>
+    <span class="fg-emoji">${hero.emoji}</span>`;
 
-  // Имя
   const nameEl = document.getElementById('heroName');
   nameEl.textContent = `${hero.name} × ${secondHero.name}`;
-  nameEl.style.fontSize = '18px';
-  nameEl.style.lineHeight = '1.2';
+  nameEl.style.fontSize = '16px';
+  nameEl.style.lineHeight = '1.25';
 
-  // Архетип
   const roleEl = document.getElementById('heroRole');
-  roleEl.textContent = `Гибрид: ${hero.archetype} + ${secondHero.archetype}`;
+  roleEl.textContent = `${hero.archetype} + ${secondHero.archetype}`;
   roleEl.style.fontSize = '11px';
   roleEl.style.letterSpacing = '1px';
   roleEl.style.marginBottom = '20px';
 
-  // Статы — усреднённые
   const statsEl = document.getElementById('stats');
   statsEl.innerHTML = '';
   Object.keys(hero.stats).forEach((label, i) => {
@@ -740,23 +787,23 @@ function renderHybridCard(hero, secondHero, topPct, secondPct) {
     statsEl.appendChild(row);
   });
 
-  // Описание
-  document.getElementById('heroDesc').textContent =
-    `Ты — редкий гибрид. В тебе сочетаются ${hero.archetype.toLowerCase()} и ${secondHero.archetype.toLowerCase()}. Это твоя суперсила.`;
+  const key = [hero.id, secondHero.id].sort().join('_');
+  const shortDesc = hybridTexts[key] || 'Два характера в одном.';
 
-  // Футер — проценты
+  document.getElementById('heroDesc').innerHTML = `<b>${shortDesc}</b>`;
+
   document.getElementById('cardFooter').textContent =
     `${topPct}% ${hero.name} · ${secondPct}% ${secondHero.name}`;
 }
 
 /* ========== ПРОЙТИ ЗАНОВО ========== */
-document.getElementById('againBtn').onclick = () => {
+document.getElementById('againBtn').addEventListener('click', () => {
   state.currentQ = 0;
   state.totals = {};
   document.getElementById('heroCard').classList.remove('active', 'post-merge');
   document.getElementById('fusionStage').classList.remove('active', 'merging');
-  showView('startView');
-};
+  showOnly('startView');
+});
 
 /* ========== РУЧНОЙ ВЫБОР ========== */
 function renderGrid() {
@@ -764,14 +811,14 @@ function renderGrid() {
   grid.innerHTML = '';
   heroes.forEach(h => {
     const tile = document.createElement('button');
+    tile.type = 'button';
     tile.className = 'hero-tile';
     tile.innerHTML = `<span class="emoji">${h.emoji}</span><h3>${h.name}</h3><p>${h.archetype}</p>`;
-    tile.onclick = async () => {
+    tile.addEventListener('click', async () => {
       state.totals = { [h.id]: 100 };
-      document.getElementById('selectView').classList.remove('active');
-      document.getElementById('resultView').classList.add('show');
-      await showResult();
-    };
+      showOnly('resultView');
+      await renderResult();
+    });
     grid.appendChild(tile);
   });
 }
