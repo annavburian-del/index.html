@@ -7,25 +7,29 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    /* ТЁМНАЯ ТЕМА: чёрный + тёплый тёмно-зелёный */
-    --bg-1: #0a0d0b;
-    --bg-2: #0f1410;
-    --bg-3: #151b16;
-    --surface: #161c17;
-    --surface-hover: #1e2520;
+    /* СВЕТЛАЯ ТЕМА: крем + оранжевый + тёмно-синий */
+    --bg-1: #fff8e8;
+    --bg-2: #f6e6c8;
+    --bg-3: #ead2a8;
 
-    --accent: #7ba05b;              /* тёплый тёмно-зелёный (оливково-лесной) */
-    --accent-bright: #92b871;       /* для ховера */
-    --accent-glow: rgba(123, 160, 91, 0.35);
-    --gold: #d4a430;                /* тёплое золото для SS */
+    --surface: #fff7e6;
+    --surface-hover: #ffefd2;
 
-    --text: #e8e6e0;                /* тёплый off-white */
-    --muted: #8a9088;               /* приглушённый тёплый серый */
-    --border: #2a3328;              /* тёмная зелёная рамка */
+    --accent: #e8792e;
+    --accent-bright: #f28c3a;
+    --accent-glow: rgba(232, 121, 46, 0.32);
+    --gold: #d99a1e;
+    --blue: #5f73b3;
+
+    --text: #1f2a44;
+    --muted: #6f6252;
+    --border: #6b4a2f;
 
     --font-main: 'Barlow', 'DIN PT', 'DIN Alternate', -apple-system, sans-serif;
   }
+
   *{box-sizing:border-box;margin:0;padding:0}
+
   body{
     min-height:100vh;
     background: radial-gradient(circle at 50% 0%, var(--bg-1) 0%, var(--bg-2) 55%, var(--bg-3) 100%);
@@ -34,12 +38,11 @@
     font-family: var(--font-main);
     display:flex;align-items:center;justify-content:center;padding:24px;
   }
+
   .app{width:100%;max-width:960px}
 
-  /* Все экраны по умолчанию скрыты */
   #startView, #quizView, #selectView, #analyzingView, #resultView { display: none; }
 
-  /* СТАРТ */
   #startView h1, #selectView h1 {
     font-size: clamp(24px,5vw,36px); text-align:center; font-weight:800;
     letter-spacing:-.02em; text-transform:uppercase; color: var(--text);
@@ -47,28 +50,38 @@
   #startView h1 span, #selectView h1 span {
     color: var(--accent); text-shadow: 0 0 24px var(--accent-glow);
   }
+
   .sub{
     text-align:center;color:var(--muted);margin:10px auto 32px;
     font-size:16px;max-width:460px;font-weight:400;
   }
+
   .actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+
   .btn{
     padding:14px 28px;border-radius:12px;border:none;font-size:14px;font-weight:600;
     cursor:pointer;transition:.2s;font-family:inherit;text-transform:uppercase;
     letter-spacing:1px;
   }
+
   .btn-primary{
-    background: var(--accent); color:#0a0d0b;
+    background: var(--accent); color:#fff8e8;
     box-shadow: 0 8px 24px -8px var(--accent-glow);
   }
   .btn-primary:hover{
     background: var(--accent-bright); transform: translateY(-2px);
     box-shadow: 0 12px 32px -8px var(--accent-glow);
   }
-  .btn-ghost{background:var(--surface);color:var(--text);border:1.5px solid var(--border)}
-  .btn-ghost:hover{border-color:var(--accent);color:var(--accent);background:var(--surface-hover)}
+
+  .btn-ghost{
+    background:var(--surface);color:var(--text);border:1.5px solid var(--border);
+  }
+  .btn-ghost:hover{
+    border-color:var(--accent);color:var(--accent);background:var(--surface-hover);
+  }
 
   .manual-link{ text-align: center; margin-top: 24px; }
+
   .link-btn{
     background: none; border: none; color: var(--muted); font-family: inherit;
     font-size: 13px; cursor: pointer; text-decoration: underline;
@@ -85,14 +98,16 @@
 
   /* КВИЗ */
   .quiz-header{ margin-bottom: 28px; }
+
   .quiz-counter{
     text-align: center; color: var(--muted); font-size: 13px;
     font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
     margin-bottom: 14px;
   }
   .quiz-counter span:first-child{ color: var(--accent); }
+
   .quiz-progress{
-    height: 6px; background: var(--border); border-radius: 3px; overflow: hidden;
+    height: 6px; background: #e2c69a; border-radius: 3px; overflow: hidden;
   }
   .quiz-progress-fill{
     height: 100%; background: var(--accent); border-radius: 3px;
@@ -100,15 +115,18 @@
     transition: width .5s cubic-bezier(.4,0,.2,1);
     width: 0%;
   }
+
   .quiz-card{
     background: var(--surface);
-    border: 1.5px solid var(--border);
+    border: 2px solid var(--border);
     border-radius: 20px;
     padding: 32px 28px;
-    box-shadow: 0 20px 50px -20px rgba(0,0,0,.6);
+    box-shadow: 0 20px 50px -24px rgba(74, 44, 26, .45);
   }
+
   .quiz-card.slide-out{ animation: slideOut .22s ease forwards; }
   .quiz-card.slide-in { animation: slideIn .38s cubic-bezier(.2,1.2,.4,1); }
+
   @keyframes slideOut{ to{ opacity:0; transform: translateX(-30px); } }
   @keyframes slideIn { from{ opacity:0; transform: translateX(30px); } }
 
@@ -117,12 +135,14 @@
     font-weight: 700; line-height: 1.35;
     margin-bottom: 24px; letter-spacing: -.01em; color: var(--text);
   }
+
   .quiz-answers{ display: flex; flex-direction: column; gap: 10px; }
+
   .quiz-answer{
     display: block;
-    background: var(--bg-2);
-    border: 1.5px solid var(--border);
-    border-left: 3px solid var(--border);
+    background: #fbf0dc;
+    border: 1.5px solid #d8b98a;
+    border-left: 3px solid #d8b98a;
     border-radius: 10px;
     padding: 16px 20px;
     color: var(--text);
@@ -130,8 +150,9 @@
     text-align: left; cursor: pointer;
     transition: .2s;
   }
+
   .quiz-answer:hover{
-    border-color: var(--border);
+    border-color: #d8b98a;
     border-left-color: var(--accent);
     background: var(--surface-hover);
     transform: translateX(6px);
@@ -147,24 +168,28 @@
     min-height: 60vh;
     gap: 24px;
   }
+
   .spinner{
     width: 64px; height: 64px;
-    border: 3px solid var(--border);
+    border: 3px solid #e2c69a;
     border-top-color: var(--accent);
     border-radius: 50%;
     animation: spin 1s linear infinite;
     box-shadow: 0 0 28px var(--accent-glow);
   }
   @keyframes spin{ to{ transform: rotate(360deg); } }
+
   .analyzing-text{
     font-size: 15px; color: var(--muted); font-weight: 600;
     letter-spacing: 1px; text-transform: uppercase;
   }
+
   .analyzing-text .dots span{
     display: inline-block; animation: blink 1.2s infinite; opacity: .3;
   }
   .analyzing-text .dots span:nth-child(2){ animation-delay: .2s; }
   .analyzing-text .dots span:nth-child(3){ animation-delay: .4s; }
+
   @keyframes blink{
     0%,60%,100%{ opacity: .3; } 30%{ opacity: 1; }
   }
@@ -179,13 +204,24 @@
     border:1.5px solid var(--border);border-radius:16px;
     padding:24px 16px;cursor:pointer;text-align:center;color:inherit;font-family:inherit;
     transition:.25s ease;
+    box-shadow: 0 12px 28px -20px rgba(74,44,26,.45);
   }
+
   .hero-tile:hover{
     border-color:var(--accent);transform:translateY(-4px);
     background: var(--surface-hover);
     box-shadow:0 14px 32px -12px var(--accent-glow);
   }
+
   .hero-tile .emoji{font-size:44px;display:block;margin-bottom:12px;}
+  .hero-tile .tile-img-wrap{
+    display:flex; align-items:center; justify-content:center;
+    height:72px; margin-bottom:12px;
+  }
+  .hero-tile .tile-img{
+    width:72px;height:72px;object-fit:contain;
+  }
+
   .hero-tile h3{font-size:16px;font-weight:600;margin-bottom:6px;letter-spacing:.5px;color:var(--text)}
   .hero-tile p{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:500}
 
@@ -196,93 +232,22 @@
     gap: 24px;
   }
 
-  /* FUSION (две карточки -> слияние) */
-  .fusion-stage{
-    display: none;
-    position: relative;
-    width: 100%;
-    min-height: 380px;
-    align-items: center;
-    justify-content: center;
-  }
-  .fusion-stage.active{ display: flex; }
-
-  .fusion-card-full{
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 240px;
-    background: var(--surface);
-    border: 2px solid var(--border);
-    border-radius: 16px;
-    padding: 24px 16px;
-    text-align: center;
-    box-shadow: 0 20px 40px -15px rgba(0,0,0,.7);
-    transform: translate(-50%, -50%) translateX(-150px);
-    opacity: 0;
-    animation: fuseCardIn 0.5s ease forwards;
-    z-index: 2;
-  }
-  .fusion-card-full:last-of-type{
-    transform: translate(-50%, -50%) translateX(150px);
-    animation-delay: 0.15s;
-  }
-  @keyframes fuseCardIn { to { opacity: 1; } }
-  .fusion-emoji{ font-size: 56px; display: block; margin-bottom: 12px; line-height: 1; }
-  .fusion-name{ font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; display: block; line-height: 1.2; margin-bottom: 6px; color: var(--text); }
-  .fusion-arch{ font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; font-weight: 500; display: block; }
-
-  .fusion-stage.merging .fusion-card-full:first-of-type{
-    animation: fuseLeft 0.6s cubic-bezier(.6,0,.85,1) forwards;
-  }
-  .fusion-stage.merging .fusion-card-full:last-of-type{
-    animation: fuseRight 0.6s cubic-bezier(.6,0,.85,1) forwards;
-  }
-  @keyframes fuseLeft {
-    to { transform: translate(-50%, -50%) translateX(0) scale(0.15); opacity: 0; filter: blur(6px); }
-  }
-  @keyframes fuseRight {
-    to { transform: translate(-50%, -50%) translateX(0) scale(0.15); opacity: 0; filter: blur(6px); }
-  }
-
-  .fusion-stage.merging::after{
-    content: '';
-    position: absolute;
-    top: 50%; left: 50%;
-    width: 20px; height: 20px;
-    border-radius: 50%;
-    background: radial-gradient(circle, var(--accent) 0%, rgba(123,160,91,0.5) 40%, transparent 70%);
-    transform: translate(-50%, -50%);
-    animation: burst 0.7s cubic-bezier(.2,.6,.4,1) forwards;
-    pointer-events: none;
-    z-index: 1;
-  }
-  @keyframes burst {
-    0% { width: 20px; height: 20px; opacity: 1; }
-    100% { width: 560px; height: 560px; opacity: 0; }
-  }
-
   /* КАРТОЧКА */
   .hero-card{
     width:360px;max-width:100%;
-    background: linear-gradient(180deg, var(--surface) 0%, #0f1410 100%);
+    background: linear-gradient(180deg, #fff8e8 0%, #f7e6c6 100%);
     border-radius:20px;padding:30px 24px 24px;
-    border:1px solid var(--border);
-    box-shadow: 0 25px 60px -15px rgba(0,0,0,0.9), 0 0 0 1px rgba(255,255,255,0.02) inset;
+    border:2px solid var(--border);
+    box-shadow: 0 25px 60px -18px rgba(74,44,26,.55);
     position:relative;overflow:hidden;
     display: none;
   }
+
   .hero-card.active{ display: block; animation: cardIn .6s cubic-bezier(.2,1.2,.4,1); }
-  .hero-card.post-merge{ animation: postMergeIn .7s cubic-bezier(.2,1.4,.4,1); }
 
   @keyframes cardIn{
     from{opacity:0; transform:translateY(30px) scale(.95)}
     to{opacity:1; transform:none}
-  }
-  @keyframes postMergeIn{
-    0%{ opacity:0; transform: scale(0.4) rotate(-8deg); }
-    60%{ opacity:1; transform: scale(1.05) rotate(2deg); }
-    100%{ opacity:1; transform: none; }
   }
 
   .hero-card::before{
@@ -291,72 +256,81 @@
     background:radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
     pointer-events:none;
   }
+
   .rank-badge{
     position:absolute;top:20px;right:20px;z-index:2;
-    background:var(--bg-1);
+    background:#fff3d8;
     border:1.5px solid var(--border);border-radius:8px;
     padding:6px 10px;color:var(--accent);
     font-weight:800;font-size:18px;line-height:1;
     box-shadow: 0 4px 14px var(--accent-glow);
     display:flex;flex-direction:column;align-items:center;gap:4px;
   }
+
   .rank-badge small{font-size:9px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
 
-  /* Портрет (общий контейнер) */
+  /* Портрет */
   .portrait{
-    width:120px;height:120px;margin:10px auto 20px;border-radius:50%;
+    width:140px;height:140px;margin:10px auto 20px;border-radius:50%;
     display:flex;align-items:center;justify-content:center;
-    background:var(--bg-1);
-    border:2px solid var(--accent);
-    box-shadow: 0 0 32px var(--accent-glow), inset 0 0 22px rgba(123, 160, 91, 0.08);
+    background:#f3dfb7;
+    border:3px solid var(--accent);
+    box-shadow: 0 0 0 4px #fff3d8, 0 10px 24px -10px rgba(74,44,26,.5);
     position:relative;z-index:1;
     overflow:hidden;
   }
-  /* Обычный (одиночный) портрет */
+
   .portrait .single-emoji {
     font-size: 64px;
     line-height: 1;
   }
-  /* Гибрид: два слоя, второй как фон */
-  .portrait .bg-emoji {
-    position: absolute;
-    font-size: 130px;
-    line-height: 1;
-    opacity: 0.22;
-    filter: grayscale(50%) blur(1px);
-    transform: rotate(-15deg) translate(8px, 8px);
-    pointer-events: none;
-    user-select: none;
-  }
-  .portrait .fg-emoji {
-    position: relative;
-    font-size: 62px;
-    line-height: 1;
-    z-index: 1;
-    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.8));
+
+  .portrait .single-img{
+    width: 112px; height: 112px; object-fit: contain;
+    position: relative; z-index: 1;
+    filter: drop-shadow(0 4px 10px rgba(74,44,26,.25));
   }
 
-  .hero-name{text-align:center;font-size:24px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;position:relative;z-index:1;color:var(--text)}
-  .hero-role{
-    text-align:center;color:var(--accent);font-size:13px;margin-top:6px;margin-bottom:24px;
-    text-transform:uppercase;letter-spacing:2px;font-weight:600;position:relative;z-index:1;
+  .hero-name{
+    text-align:center;font-size:24px;font-weight:800;letter-spacing:.5px;
+    text-transform:uppercase;position:relative;z-index:1;color:var(--text);
   }
+
+  .hero-role{
+    display: table;
+    margin: 6px auto 24px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--blue);
+    color: #fff;
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:1.5px;
+    font-weight:600;
+    position:relative;z-index:1;
+    text-align:center;
+  }
+
   .stats{display:flex;flex-direction:column;gap:12px;margin-bottom:24px;position:relative;z-index:1}
+
   .stat{display:grid;grid-template-columns:70px 1fr 24px;align-items:center;gap:12px;font-size:12px;font-weight:500}
   .stat-label{color:var(--muted);text-transform:uppercase;letter-spacing:1px}
   .stat-val{text-align:right;font-weight:800;color:var(--text)}
-  .bar{height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+
+  .bar{height:8px;background:#e2c69a;border-radius:4px;overflow:hidden;border:1px solid #c9a876}
   .bar-fill{
-    height:100%;border-radius:3px;
-    background:var(--accent);
+    height:100%;border-radius:4px;
+    background: var(--accent);
     box-shadow:0 0 10px var(--accent-glow);
     animation:grow .8s cubic-bezier(.2,1,.4,1) backwards;
   }
+
   .hero-desc{
     font-size:14px;color:var(--muted);line-height:1.6;text-align:center;
-    padding:18px 6px 0;border-top:1px solid var(--border);position:relative;z-index:1;
+    padding:18px 6px 0;border-top:1px solid #d8b98a;position:relative;z-index:1;
   }
   .hero-desc b { color: var(--text); font-weight: 600; }
+
   .card-footer{
     text-align:center;color:var(--accent);font-size:10px;margin-top:16px;
     letter-spacing:2px;text-transform:uppercase;font-weight:600;position:relative;z-index:1;
@@ -364,7 +338,7 @@
 
   .screenshot-tip{
     display:flex;align-items:center;gap:12px;
-    background:var(--surface);border:1px solid var(--border);
+    background:var(--surface);border:1.5px solid var(--border);
     padding:12px 20px;border-radius:12px;font-size:13px;color:var(--muted);max-width:360px;font-weight:500;
   }
   .screenshot-tip .icon{font-size:20px;color:var(--accent)}
@@ -408,21 +382,6 @@
   <!-- РЕЗУЛЬТАТ -->
   <div id="resultView">
 
-    <!-- FUSION STAGE -->
-    <div class="fusion-stage" id="fusionStage">
-      <div class="fusion-card-full">
-        <span class="fusion-emoji" id="fusionEmojiA"></span>
-        <span class="fusion-name" id="fusionNameA"></span>
-        <span class="fusion-arch" id="fusionArchA"></span>
-      </div>
-      <div class="fusion-card-full">
-        <span class="fusion-emoji" id="fusionEmojiB"></span>
-        <span class="fusion-name" id="fusionNameB"></span>
-        <span class="fusion-arch" id="fusionArchB"></span>
-      </div>
-    </div>
-
-    <!-- ОСНОВНАЯ КАРТОЧКА -->
     <div class="hero-card" id="heroCard">
       <div class="rank-badge" id="rankBadge"></div>
       <div class="portrait" id="portrait"></div>
@@ -453,6 +412,25 @@
 </div>
 
 <script>
+/* ========== КАРТИНКИ ========== */
+const HERO_IMG_BASE = 'images/heroes/';
+
+function heroImagePath(id){
+  return `${HERO_IMG_BASE}${id}.jpeg`;
+}
+
+function attachImgFallbacks(root = document){
+  root.querySelectorAll('img[data-fallback]').forEach(img => {
+    img.onerror = () => {
+      const span = document.createElement('span');
+      if (img.classList.contains('tile-img')) span.className = 'emoji';
+      else span.className = 'single-emoji';
+      span.textContent = img.dataset.fallback || '';
+      img.replaceWith(span);
+    };
+  });
+}
+
 /* ========== ДАННЫЕ ========== */
 const heroes = [
   { id:'bard', emoji:'🧝', name:'Эльф-бард', archetype:'Человек-оркестр',
@@ -481,88 +459,68 @@ const heroes = [
     stats:{'Сила':3,'Ум':10,'Харизма':10,'Скорость':5} },
 ];
 
-const hybridTexts = {
-  'bard_rogue': 'Шоумен и авантюрист. Хаос, драйв и полный зал.',
-  'bard_seer': 'Вдохновляющий оратор с чутьём на правду.',
-  'bard_tinker': 'Креативный хаос. Генератор идей и вдохновения.',
-  'bard_warrior': 'Душа компании с железной дисциплиной.',
-  'bard_diplomat': 'Прирожденный лидер. Убедит кого угодно и когда угодно.',
-  'rogue_seer': 'Скрытный стратег. Играет на опережение.',
-  'rogue_tinker': 'Архитектор хаоса. Соберет шедевр из ничего за 5 минут.',
-  'rogue_warrior': 'Дерзкий исполнитель. Сносит преграды на своем пути.',
-  'rogue_diplomat': 'Мастер переговоров. Обойдет любые правила.',
-  'seer_tinker': 'Гениальный аналитик. Видит суть и создает будущее.',
-  'seer_warrior': 'Хладнокровный тактик. Просчитывает каждый шаг.',
-  'seer_diplomat': 'Мудрый наставник. Читает людей как открытую книгу.',
-  'tinker_warrior': 'Технический директор. Воплощает идеи в жизнь.',
-  'tinker_diplomat': 'Инновационный менеджер. Продаст любую идею.',
-  'warrior_diplomat': 'Командир. Ведет за собой и решает любые конфликты.'
-};
-
 const questions = [
   { q: 'Тебе дали задачу без деталей. Первое, что ты делаешь:',
     answers: [
       { text: 'Достаю шаблон и делаю по нему', scores: { warrior: 3 } },
-      { text: 'Придумываю своё решение с нуля',                          scores: { tinker: 3 } },
-      { text: 'Иду к тому, кто уже делал похожее',                        scores: { diplomat: 3 } },
-      { text: 'Сначала выясняю, что вообще имелось в виду',               scores: { seer: 3 } },
+      { text: 'Придумываю своё решение с нуля', scores: { tinker: 3 } },
+      { text: 'Иду к тому, кто уже делал похожее', scores: { diplomat: 3 } },
+      { text: 'Сначала выясняю, что вообще имелось в виду', scores: { seer: 3 } },
     ] },
   { q: 'Дедлайн через час. Ты:',
     answers: [
-      { text: 'Спокоен, всё сдал ещё вчера',                  scores: { warrior: 2 } },
-      { text: 'Только проснулся, но уже в потоке',             scores: { rogue: 3 } },
-      { text: 'Держу три дела параллельно и успеваю везде',    scores: { bard: 3 } },
-      { text: 'Звоню заказчику и пересобираю договорённости',  scores: { diplomat: 3 } },
+      { text: 'Спокоен, всё сдал ещё вчера', scores: { warrior: 2 } },
+      { text: 'Только проснулся, но уже в потоке', scores: { rogue: 3 } },
+      { text: 'Держу три дела параллельно и успеваю везде', scores: { bard: 3 } },
+      { text: 'Звоню заказчику и пересобираю договорённости', scores: { diplomat: 3 } },
     ] },
   { q: 'Тебя зовут в новый проект. Первый вопрос:',
     answers: [
-      { text: '«А что мы вообще делаем и зачем?»',       scores: { seer: 2 } },
-      { text: '«А кто в команде?»',                       scores: { bard: 2, diplomat: 1 } },
-      { text: '«А что если сделать вот так?»',            scores: { tinker: 3 } },
-      { text: '«Когда сдавать и что от меня нужно?»',     scores: { rogue: 2, warrior: 1 } },
+      { text: '«А что мы вообще делаем и зачем?»', scores: { seer: 2 } },
+      { text: '«А кто в команде?»', scores: { bard: 2, diplomat: 1 } },
+      { text: '«А что если сделать вот так?»', scores: { tinker: 3 } },
+      { text: '«Когда сдавать и что от меня нужно?»', scores: { rogue: 2, warrior: 1 } },
     ] },
   { q: 'Где ты ловишь лучшие идеи?',
     answers: [
-      { text: 'В тишине, когда никто не дёргает',        scores: { seer: 2, tinker: 1 } },
-      { text: 'В разговоре с кем угодно',                 scores: { diplomat: 2, bard: 1 } },
-      { text: 'В душе, на прогулке, между делами',        scores: { tinker: 2, rogue: 1 } },
-      { text: 'В панике за пять минут до сдачи',          scores: { rogue: 3 } },
+      { text: 'В тишине, когда никто не дёргает', scores: { seer: 2, tinker: 1 } },
+      { text: 'В разговоре с кем угодно', scores: { diplomat: 2, bard: 1 } },
+      { text: 'В душе, на прогулке, между делами', scores: { tinker: 2, rogue: 1 } },
+      { text: 'В панике за пять минут до сдачи', scores: { rogue: 3 } },
     ] },
   { q: 'На планёрке ты:',
     answers: [
-      { text: 'Веду встречу и держу тайминг',        scores: { warrior: 3 } },
-      { text: 'Задаю вопросы',              scores: { seer: 3 } },
-      { text: 'Шучу, разряжаю обстановку',            scores: { bard: 3 } },
-      { text: 'Молчу, но всё записываю',              scores: { rogue: 2, tinker: 1 } },
+      { text: 'Веду встречу и держу тайминг', scores: { warrior: 3 } },
+      { text: 'Задаю вопросы', scores: { seer: 3 } },
+      { text: 'Шучу, разряжаю обстановку', scores: { bard: 3 } },
+      { text: 'Молчу, но всё записываю', scores: { rogue: 2, tinker: 1 } },
     ] },
   { q: 'Что тебя выматывает сильнее всего?',
     answers: [
-      { text: 'Бесконечные созвоны вместо дела',       scores: { warrior: 2, rogue: 1 } },
-      { text: 'Рутина и предсказуемость',              scores: { rogue: 2, tinker: 1 } },
-      { text: 'Недоговорённости и молчание',           scores: { bard: 2, diplomat: 1 } },
-      { text: 'Когда всё решают без тебя',             scores: { seer: 3 } },
+      { text: 'Бесконечные созвоны вместо дела', scores: { warrior: 2, rogue: 1 } },
+      { text: 'Рутина и предсказуемость', scores: { rogue: 2, tinker: 1 } },
+      { text: 'Недоговорённости и молчание', scores: { bard: 2, diplomat: 1 } },
+      { text: 'Когда всё решают без тебя', scores: { seer: 3 } },
     ] },
   { q: 'Идеальный проект - это…',
     answers: [
-      { text: 'Всё по плану, всё вовремя',             scores: { warrior: 2 } },
-      { text: 'Хаос, но зато живой и с драйвом',       scores: { rogue: 3, bard: 1 } },
-      { text: 'Свобода делать что угодно и как угодно',scores: { tinker: 3 } },
-      { text: 'Большая команда, где всё обсудили',     scores: { diplomat: 3 } },
+      { text: 'Всё по плану, всё вовремя', scores: { warrior: 2 } },
+      { text: 'Хаос, но зато живой и с драйвом', scores: { rogue: 3, bard: 1 } },
+      { text: 'Свобода делать что угодно и как угодно', scores: { tinker: 3 } },
+      { text: 'Большая команда, где всё обсудили', scores: { diplomat: 3 } },
     ] },
   { q: 'Твой стиль общения с командой:',
     answers: [
-      { text: 'Пишу чёткие ТЗ и слежу за сроками',     scores: { tinker: 2, warrior: 1 } },
-      { text: 'Общаюсь, шучу, вдохновляю',             scores: { bard: 3 } },
-      { text: 'Слушаю больше, чем говорю',             scores: { seer: 2, diplomat: 1 } },
+      { text: 'Пишу чёткие ТЗ и слежу за сроками', scores: { tinker: 2, warrior: 1 } },
+      { text: 'Общаюсь, шучу, вдохновляю', scores: { bard: 3 } },
+      { text: 'Слушаю больше, чем говорю', scores: { seer: 2, diplomat: 1 } },
       { text: 'Соединяю людей и разруливаю конфликты', scores: { diplomat: 2 } },
     ] },
 ];
 
-/* ========== СОСТОЯНИЕ ========== */
 const state = { currentQ: 0, totals: {} };
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
-/* ========== ПЕРЕКЛЮЧЕНИЕ ЭКРАНОВ ========== */
 const ALL_VIEWS = ['startView', 'quizView', 'analyzingView', 'selectView', 'resultView'];
 
 function showOnly(id) {
@@ -577,7 +535,6 @@ function showOnly(id) {
   });
 }
 
-/* ========== СТАРТ ========== */
 showOnly('startView');
 
 document.getElementById('startBtn').addEventListener('click', () => {
@@ -596,7 +553,6 @@ document.getElementById('backFromSelect').addEventListener('click', () => {
   showOnly('startView');
 });
 
-/* ========== КВИЗ ========== */
 function renderQuestion() {
   const q = questions[state.currentQ];
   document.getElementById('qNum').textContent = state.currentQ + 1;
@@ -631,7 +587,7 @@ async function pickAnswer(ans) {
     showOnly('analyzingView');
     await wait(1400);
     showOnly('resultView');
-    await renderResult();
+    renderResult();
   } else {
     renderQuestion();
     card.classList.remove('slide-out');
@@ -646,61 +602,23 @@ function computeResult() {
     .map(h => ({ hero: h, score: state.totals[h.id] || 0 }))
     .sort((a, b) => b.score - a.score);
 
-  const top = ranked[0];
-  const second = ranked[1];
-
-  let isHybrid = false, topPct = 100, secondPct = 0;
-  if (second.score > 0 && (top.score - second.score) <= 2) {
-    isHybrid = true;
-    const total = top.score + second.score;
-    topPct = Math.round(top.score / total * 100);
-    secondPct = 100 - topPct;
-  }
-
-  return { hero: top.hero, secondHero: second.hero, isHybrid, topPct, secondPct };
+  return ranked[0].hero;
 }
 
-async function renderResult() {
-  const { hero, secondHero, isHybrid, topPct, secondPct } = computeResult();
+function renderResult() {
+  const hero = computeResult();
   const card = document.getElementById('heroCard');
-  const fusionStage = document.getElementById('fusionStage');
 
-  card.classList.remove('active', 'post-merge');
-  fusionStage.classList.remove('active', 'merging');
-
-  if (isHybrid) {
-    document.getElementById('fusionEmojiA').textContent = hero.emoji;
-    document.getElementById('fusionNameA').textContent = hero.name;
-    document.getElementById('fusionArchA').textContent = hero.archetype;
-
-    document.getElementById('fusionEmojiB').textContent = secondHero.emoji;
-    document.getElementById('fusionNameB').textContent = secondHero.name;
-    document.getElementById('fusionArchB').textContent = secondHero.archetype;
-
-    fusionStage.classList.add('active');
-    void fusionStage.offsetWidth;
-    await wait(1200);
-
-    fusionStage.classList.add('merging');
-    await wait(650);
-
-    fusionStage.classList.remove('active', 'merging');
-    renderHybridCard(hero, secondHero, topPct, secondPct);
-    card.classList.add('active', 'post-merge');
-  } else {
-    renderCard(hero);
-    card.classList.add('active');
-  }
+  card.classList.remove('active');
+  renderCard(hero);
+  card.classList.add('active');
 
   card.style.animation = 'none';
   void card.offsetWidth;
   card.style.animation = '';
 }
 
-/* ========== ОБЫЧНАЯ КАРТОЧКА ========== */
 function renderCard(hero) {
-  const card = document.getElementById('heroCard');
-
   let rankColor = 'var(--muted)';
   if (hero.rank === 'SS') rankColor = 'var(--gold)';
   if (hero.rank === 'S')  rankColor = 'var(--accent)';
@@ -709,23 +627,19 @@ function renderCard(hero) {
   badge.innerHTML = `${hero.rank}<small>${hero.rankLabel}</small>`;
   badge.style.color = rankColor;
   badge.style.borderColor = rankColor === 'var(--muted)' ? 'var(--border)' : rankColor;
-  badge.style.boxShadow = `0 4px 14px ${hero.rank === 'SS' ? 'rgba(212, 164, 48, 0.3)' : 'var(--accent-glow)'}`;
+  badge.style.boxShadow = `0 4px 14px ${hero.rank === 'SS' ? 'rgba(217, 154, 30, 0.3)' : 'var(--accent-glow)'}`;
   badge.style.fontSize = '20px';
 
-  // Портрет — один эмодзи
   const portrait = document.getElementById('portrait');
-  portrait.innerHTML = `<span class="single-emoji">${hero.emoji}</span>`;
+  portrait.innerHTML = `
+    <img class="single-img"
+         src="${heroImagePath(hero.id)}"
+         alt="${hero.name}"
+         data-fallback="${hero.emoji}">`;
+  attachImgFallbacks(portrait);
 
-  const nameEl = document.getElementById('heroName');
-  nameEl.textContent = hero.name;
-  nameEl.style.fontSize = '';
-  nameEl.style.lineHeight = '';
-
-  const roleEl = document.getElementById('heroRole');
-  roleEl.textContent = hero.archetype;
-  roleEl.style.fontSize = '';
-  roleEl.style.letterSpacing = '';
-  roleEl.style.marginBottom = '';
+  document.getElementById('heroName').textContent = hero.name;
+  document.getElementById('heroRole').textContent = hero.archetype;
 
   const statsEl = document.getElementById('stats');
   statsEl.innerHTML = '';
@@ -746,62 +660,10 @@ function renderCard(hero) {
     ('★ '.repeat(stars)).trim() + ' · МОЙ СОЮЗНИК · 2026';
 }
 
-/* ========== ГИБРИДНАЯ КАРТОЧКА ========== */
-function renderHybridCard(hero, secondHero, topPct, secondPct) {
-  const card = document.getElementById('heroCard');
-
-  const badge = document.getElementById('rankBadge');
-  badge.innerHTML = `${hero.rank}+${secondHero.rank}<small>гибрид</small>`;
-  badge.style.color = 'var(--accent)';
-  badge.style.borderColor = 'var(--accent)';
-  badge.style.boxShadow = '0 4px 14px var(--accent-glow)';
-  badge.style.fontSize = '14px';
-
-  // Портрет: второй герой как фон, первый на переднем плане
-  const portrait = document.getElementById('portrait');
-  portrait.innerHTML = `
-    <span class="bg-emoji">${secondHero.emoji}</span>
-    <span class="fg-emoji">${hero.emoji}</span>`;
-
-  const nameEl = document.getElementById('heroName');
-  nameEl.textContent = `${hero.name} × ${secondHero.name}`;
-  nameEl.style.fontSize = '16px';
-  nameEl.style.lineHeight = '1.25';
-
-  const roleEl = document.getElementById('heroRole');
-  roleEl.textContent = `${hero.archetype} + ${secondHero.archetype}`;
-  roleEl.style.fontSize = '11px';
-  roleEl.style.letterSpacing = '1px';
-  roleEl.style.marginBottom = '20px';
-
-  const statsEl = document.getElementById('stats');
-  statsEl.innerHTML = '';
-  Object.keys(hero.stats).forEach((label, i) => {
-    const avg = Math.round((hero.stats[label] + secondHero.stats[label]) / 2);
-    const row = document.createElement('div');
-    row.className = 'stat';
-    row.innerHTML = `
-      <span class="stat-label">${label}</span>
-      <div class="bar"><div class="bar-fill" style="width:${avg*10}%;animation-delay:${i*0.1}s"></div></div>
-      <span class="stat-val">${avg}</span>`;
-    statsEl.appendChild(row);
-  });
-
-  const key = [hero.id, secondHero.id].sort().join('_');
-  const shortDesc = hybridTexts[key] || 'Два характера в одном.';
-
-  document.getElementById('heroDesc').innerHTML = `<b>${shortDesc}</b>`;
-
-  document.getElementById('cardFooter').textContent =
-    `${topPct}% ${hero.name} · ${secondPct}% ${secondHero.name}`;
-}
-
-/* ========== ПРОЙТИ ЗАНОВО ========== */
 document.getElementById('againBtn').addEventListener('click', () => {
   state.currentQ = 0;
   state.totals = {};
-  document.getElementById('heroCard').classList.remove('active', 'post-merge');
-  document.getElementById('fusionStage').classList.remove('active', 'merging');
+  document.getElementById('heroCard').classList.remove('active');
   showOnly('startView');
 });
 
@@ -813,11 +675,20 @@ function renderGrid() {
     const tile = document.createElement('button');
     tile.type = 'button';
     tile.className = 'hero-tile';
-    tile.innerHTML = `<span class="emoji">${h.emoji}</span><h3>${h.name}</h3><p>${h.archetype}</p>`;
-    tile.addEventListener('click', async () => {
+    tile.innerHTML = `
+      <span class="tile-img-wrap">
+        <img class="tile-img"
+             src="${heroImagePath(h.id)}"
+             alt="${h.name}"
+             data-fallback="${h.emoji}">
+      </span>
+      <h3>${h.name}</h3>
+      <p>${h.archetype}</p>`;
+    attachImgFallbacks(tile);
+    tile.addEventListener('click', () => {
       state.totals = { [h.id]: 100 };
       showOnly('resultView');
-      await renderResult();
+      renderResult();
     });
     grid.appendChild(tile);
   });
