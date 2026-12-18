@@ -7,24 +7,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    /* СВЕТЛАЯ ТЕМА: крем + оранжевый + тёмно-синий */
-    --bg-1: #fff8e8;
-    --bg-2: #f6e6c8;
-    --bg-3: #ead2a8;
-
+    --bg: #17224d;
     --surface: #fff7e6;
     --surface-hover: #ffefd2;
-
     --accent: #e8792e;
     --accent-bright: #f28c3a;
-    --accent-glow: rgba(232, 121, 46, 0.32);
-    --gold: #d99a1e;
+    --accent-glow: rgba(232, 121, 46, 0.35);
+    --text-light: #fff8e8;
+    --text-muted-light: #b8c4e0;
+    --text-dark: #1f2a44;
+    --muted-dark: #6f6252;
+    --border-dark: #6b4a2f;
     --blue: #5f73b3;
-
-    --text: #1f2a44;
-    --muted: #6f6252;
-    --border: #6b4a2f;
-
     --font-main: 'Barlow', 'DIN PT', 'DIN Alternate', -apple-system, sans-serif;
   }
 
@@ -32,9 +26,8 @@
 
   body{
     min-height:100vh;
-    background: radial-gradient(circle at 50% 0%, var(--bg-1) 0%, var(--bg-2) 55%, var(--bg-3) 100%);
-    background-attachment: fixed;
-    color:var(--text);
+    background: #17224d;
+    color: var(--text-light);
     font-family: var(--font-main);
     display:flex;align-items:center;justify-content:center;padding:24px;
   }
@@ -45,14 +38,14 @@
 
   #startView h1, #selectView h1 {
     font-size: clamp(24px,5vw,36px); text-align:center; font-weight:800;
-    letter-spacing:-.02em; text-transform:uppercase; color: var(--text);
+    letter-spacing:-.02em; text-transform:uppercase; color: var(--text-light);
   }
   #startView h1 span, #selectView h1 span {
     color: var(--accent); text-shadow: 0 0 24px var(--accent-glow);
   }
 
   .sub{
-    text-align:center;color:var(--muted);margin:10px auto 32px;
+    text-align:center;color:var(--text-muted-light);margin:10px auto 32px;
     font-size:16px;max-width:460px;font-weight:400;
   }
 
@@ -74,23 +67,25 @@
   }
 
   .btn-ghost{
-    background:var(--surface);color:var(--text);border:1.5px solid var(--border);
+    background: rgba(255,255,255,.08); color: var(--text-light);
+    border: 1.5px solid rgba(255,255,255,.25);
   }
   .btn-ghost:hover{
-    border-color:var(--accent);color:var(--accent);background:var(--surface-hover);
+    border-color: var(--accent); color: var(--accent);
+    background: rgba(255,255,255,.12);
   }
 
   .manual-link{ text-align: center; margin-top: 24px; }
 
   .link-btn{
-    background: none; border: none; color: var(--muted); font-family: inherit;
+    background: none; border: none; color: var(--text-muted-light); font-family: inherit;
     font-size: 13px; cursor: pointer; text-decoration: underline;
     text-decoration-color: transparent; transition: .2s; letter-spacing: .5px;
   }
   .link-btn:hover{ color: var(--accent); text-decoration-color: var(--accent); }
 
   .back-link{
-    display: inline-block; background:none; border:none; color:var(--muted);
+    display: inline-block; background:none; border:none; color:var(--text-muted-light);
     font-family:inherit; font-size:13px; cursor:pointer; margin-bottom:18px;
     transition:.2s; letter-spacing:.5px;
   }
@@ -100,14 +95,14 @@
   .quiz-header{ margin-bottom: 28px; }
 
   .quiz-counter{
-    text-align: center; color: var(--muted); font-size: 13px;
+    text-align: center; color: var(--text-muted-light); font-size: 13px;
     font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
     margin-bottom: 14px;
   }
   .quiz-counter span:first-child{ color: var(--accent); }
 
   .quiz-progress{
-    height: 6px; background: #e2c69a; border-radius: 3px; overflow: hidden;
+    height: 6px; background: rgba(255,255,255,.15); border-radius: 3px; overflow: hidden;
   }
   .quiz-progress-fill{
     height: 100%; background: var(--accent); border-radius: 3px;
@@ -118,10 +113,11 @@
 
   .quiz-card{
     background: var(--surface);
-    border: 2px solid var(--border);
+    border: 2px solid var(--border-dark);
     border-radius: 20px;
     padding: 32px 28px;
-    box-shadow: 0 20px 50px -24px rgba(74, 44, 26, .45);
+    box-shadow: 0 20px 50px -24px rgba(0, 0, 0, .6);
+    color: var(--text-dark);
   }
 
   .quiz-card.slide-out{ animation: slideOut .22s ease forwards; }
@@ -133,7 +129,7 @@
   .quiz-question{
     font-size: clamp(18px,3vw,22px);
     font-weight: 700; line-height: 1.35;
-    margin-bottom: 24px; letter-spacing: -.01em; color: var(--text);
+    margin-bottom: 24px; letter-spacing: -.01em; color: var(--text-dark);
   }
 
   .quiz-answers{ display: flex; flex-direction: column; gap: 10px; }
@@ -145,7 +141,7 @@
     border-left: 3px solid #d8b98a;
     border-radius: 10px;
     padding: 16px 20px;
-    color: var(--text);
+    color: var(--text-dark);
     font-family: inherit; font-size: 15px; font-weight: 500;
     text-align: left; cursor: pointer;
     transition: .2s;
@@ -157,7 +153,7 @@
     background: var(--surface-hover);
     transform: translateX(6px);
     box-shadow: 0 6px 20px -8px var(--accent-glow);
-    color: var(--text);
+    color: var(--text-dark);
   }
 
   /* АНАЛИЗ */
@@ -171,7 +167,7 @@
 
   .spinner{
     width: 64px; height: 64px;
-    border: 3px solid #e2c69a;
+    border: 3px solid rgba(255,255,255,.15);
     border-top-color: var(--accent);
     border-radius: 50%;
     animation: spin 1s linear infinite;
@@ -180,7 +176,7 @@
   @keyframes spin{ to{ transform: rotate(360deg); } }
 
   .analyzing-text{
-    font-size: 15px; color: var(--muted); font-weight: 600;
+    font-size: 15px; color: var(--text-muted-light); font-weight: 600;
     letter-spacing: 1px; text-transform: uppercase;
   }
 
@@ -201,10 +197,10 @@
 
   .hero-tile{
     background:var(--surface);
-    border:1.5px solid var(--border);border-radius:16px;
-    padding:24px 16px;cursor:pointer;text-align:center;color:inherit;font-family:inherit;
+    border:1.5px solid var(--border-dark);border-radius:16px;
+    padding:24px 16px;cursor:pointer;text-align:center;color:var(--text-dark);font-family:inherit;
     transition:.25s ease;
-    box-shadow: 0 12px 28px -20px rgba(74,44,26,.45);
+    box-shadow: 0 12px 28px -20px rgba(0,0,0,.6);
   }
 
   .hero-tile:hover{
@@ -214,16 +210,9 @@
   }
 
   .hero-tile .emoji{font-size:44px;display:block;margin-bottom:12px;}
-  .hero-tile .tile-img-wrap{
-    display:flex; align-items:center; justify-content:center;
-    height:72px; margin-bottom:12px;
-  }
-  .hero-tile .tile-img{
-    width:72px;height:72px;object-fit:contain;
-  }
 
-  .hero-tile h3{font-size:16px;font-weight:600;margin-bottom:6px;letter-spacing:.5px;color:var(--text)}
-  .hero-tile p{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:500}
+  .hero-tile h3{font-size:16px;font-weight:600;margin-bottom:6px;letter-spacing:.5px;color:var(--text-dark)}
+  .hero-tile p{font-size:13px;color:var(--muted-dark);text-transform:uppercase;letter-spacing:1px;font-weight:500}
 
   /* РЕЗУЛЬТАТ */
   #resultView {
@@ -232,118 +221,33 @@
     gap: 24px;
   }
 
-  /* КАРТОЧКА */
-  .hero-card{
-    width:360px;max-width:100%;
-    background: linear-gradient(180deg, #fff8e8 0%, #f7e6c6 100%);
-    border-radius:20px;padding:30px 24px 24px;
-    border:2px solid var(--border);
-    box-shadow: 0 25px 60px -18px rgba(74,44,26,.55);
-    position:relative;overflow:hidden;
+  .hero-card-img{
+    width: 380px;
+    max-width: 100%;
+    height: auto;
+    border-radius: 20px;
+    box-shadow: 0 25px 60px -18px rgba(0,0,0,.75);
     display: none;
   }
 
-  .hero-card.active{ display: block; animation: cardIn .6s cubic-bezier(.2,1.2,.4,1); }
+  .hero-card-img.active{
+    display: block;
+    animation: cardIn .6s cubic-bezier(.2,1.2,.4,1);
+  }
 
   @keyframes cardIn{
     from{opacity:0; transform:translateY(30px) scale(.95)}
     to{opacity:1; transform:none}
   }
 
-  .hero-card::before{
-    content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);
-    width:260px;height:260px;border-radius:50%;
-    background:radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
-    pointer-events:none;
-  }
-
-  .rank-badge{
-    position:absolute;top:20px;right:20px;z-index:2;
-    background:#fff3d8;
-    border:1.5px solid var(--border);border-radius:8px;
-    padding:6px 10px;color:var(--accent);
-    font-weight:800;font-size:18px;line-height:1;
-    box-shadow: 0 4px 14px var(--accent-glow);
-    display:flex;flex-direction:column;align-items:center;gap:4px;
-  }
-
-  .rank-badge small{font-size:9px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
-
-  /* Портрет */
-  .portrait{
-    width:140px;height:140px;margin:10px auto 20px;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;
-    background:#f3dfb7;
-    border:3px solid var(--accent);
-    box-shadow: 0 0 0 4px #fff3d8, 0 10px 24px -10px rgba(74,44,26,.5);
-    position:relative;z-index:1;
-    overflow:hidden;
-  }
-
-  .portrait .single-emoji {
-    font-size: 64px;
-    line-height: 1;
-  }
-
-  .portrait .single-img{
-    width: 112px; height: 112px; object-fit: contain;
-    position: relative; z-index: 1;
-    filter: drop-shadow(0 4px 10px rgba(74,44,26,.25));
-  }
-
-  .hero-name{
-    text-align:center;font-size:24px;font-weight:800;letter-spacing:.5px;
-    text-transform:uppercase;position:relative;z-index:1;color:var(--text);
-  }
-
-  .hero-role{
-    display: table;
-    margin: 6px auto 24px;
-    padding: 6px 14px;
-    border-radius: 999px;
-    background: var(--blue);
-    color: #fff;
-    font-size:13px;
-    text-transform:uppercase;
-    letter-spacing:1.5px;
-    font-weight:600;
-    position:relative;z-index:1;
-    text-align:center;
-  }
-
-  .stats{display:flex;flex-direction:column;gap:12px;margin-bottom:24px;position:relative;z-index:1}
-
-  .stat{display:grid;grid-template-columns:70px 1fr 24px;align-items:center;gap:12px;font-size:12px;font-weight:500}
-  .stat-label{color:var(--muted);text-transform:uppercase;letter-spacing:1px}
-  .stat-val{text-align:right;font-weight:800;color:var(--text)}
-
-  .bar{height:8px;background:#e2c69a;border-radius:4px;overflow:hidden;border:1px solid #c9a876}
-  .bar-fill{
-    height:100%;border-radius:4px;
-    background: var(--accent);
-    box-shadow:0 0 10px var(--accent-glow);
-    animation:grow .8s cubic-bezier(.2,1,.4,1) backwards;
-  }
-
-  .hero-desc{
-    font-size:14px;color:var(--muted);line-height:1.6;text-align:center;
-    padding:18px 6px 0;border-top:1px solid #d8b98a;position:relative;z-index:1;
-  }
-  .hero-desc b { color: var(--text); font-weight: 600; }
-
-  .card-footer{
-    text-align:center;color:var(--accent);font-size:10px;margin-top:16px;
-    letter-spacing:2px;text-transform:uppercase;font-weight:600;position:relative;z-index:1;
-  }
-
   .screenshot-tip{
     display:flex;align-items:center;gap:12px;
-    background:var(--surface);border:1.5px solid var(--border);
-    padding:12px 20px;border-radius:12px;font-size:13px;color:var(--muted);max-width:360px;font-weight:500;
+    background: rgba(255,255,255,.08);
+    border:1.5px solid rgba(255,255,255,.2);
+    padding:12px 20px;border-radius:12px;font-size:13px;
+    color:var(--text-muted-light);max-width:360px;font-weight:500;
   }
   .screenshot-tip .icon{font-size:20px;color:var(--accent)}
-
-  @keyframes grow{from{width:0}}
 </style>
 </head>
 <body>
@@ -379,18 +283,9 @@
     <p class="analyzing-text">Анализируем ответы<span class="dots"><span>.</span><span>.</span><span>.</span></span></p>
   </div>
 
-  <!-- РЕЗУЛЬТАТ -->
+  <!-- РЕЗУЛЬТАТ: ТОЛЬКО КАРТИНКА -->
   <div id="resultView">
-
-    <div class="hero-card" id="heroCard">
-      <div class="rank-badge" id="rankBadge"></div>
-      <div class="portrait" id="portrait"></div>
-      <div class="hero-name" id="heroName"></div>
-      <div class="hero-role" id="heroRole"></div>
-      <div class="stats" id="stats"></div>
-      <div class="hero-desc" id="heroDesc"></div>
-      <div class="card-footer" id="cardFooter"></div>
-    </div>
+    <img class="hero-card-img" id="heroCardImg" alt="">
 
     <div class="actions">
       <button class="btn btn-ghost" id="againBtn" type="button">← Пройти заново</button>
@@ -413,7 +308,9 @@
 
 <script>
 /* ========== КАРТИНКИ ========== */
-const HERO_IMG_BASE = 'images/heroes/';
+// Файлы лежат рядом с index.html: warrior.jpeg, diplomat.jpeg, rogue.jpeg, seer.jpeg, tinker.jpeg, bard.jpeg
+// Если в папке — поменяй на 'images/' например.
+const HERO_IMG_BASE = '';
 
 function heroImagePath(id){
   return `${HERO_IMG_BASE}${id}.jpeg`;
@@ -421,30 +318,12 @@ function heroImagePath(id){
 
 /* ========== ДАННЫЕ ========== */
 const heroes = [
-  { id:'bard', name:'Эльф-бард', archetype:'Человек-оркестр',
-    rank:'S', rankLabel:'эпический',
-    desc:'Делаю всё сразу: играю, говорю, веду. Многозадачность - моя стихия.',
-    stats:{'Сила':5,'Ум':10,'Харизма':9,'Скорость':6} },
-  { id:'rogue', name:'Полурослик-плут', archetype:'Мастер дедлайнов',
-    rank:'A', rankLabel:'редкий',
-    desc:'Включаюсь в последний момент и вытаскиваю проект. Адреналин - моё топливо.',
-    stats:{'Сила':4,'Ум':10,'Харизма':5,'Скорость':10} },
-  { id:'seer', name:'Дроу-провидец', archetype:'Наблюдатель',
-    rank:'SS', rankLabel:'легендарный',
-    desc:'Молчу, смотрю, знаю. Замечаю то, что пропускают другие.',
-    stats:{'Сила':4,'Ум':10,'Харизма':7,'Скорость':5} },
-  { id:'tinker', name:'Гном-изобретатель', archetype:'Генератор идей',
-    rank:'S', rankLabel:'эпический',
-    desc:'Идей больше, чем времени. Создам из ничего что угодно.',
-    stats:{'Сила':6,'Ум':10,'Харизма':5,'Скорость':6} },
-  { id:'warrior', name:'Человек-воин', archetype:'Исполнитель',
-    rank:'A', rankLabel:'редкий',
-    desc:'Сказано - сделано. На мне держится любой проект и любая команда.',
-    stats:{'Сила':9,'Ум':10,'Харизма':4,'Скорость':7} },
-  { id:'diplomat', name:'Тифлинг-дипломат', archetype:'Переговорщик',
-    rank:'SS', rankLabel:'легендарный',
-    desc:'Договорюсь с кем угодно. Решаю конфликты до того, как они начнутся.',
-    stats:{'Сила':3,'Ум':10,'Харизма':10,'Скорость':5} },
+  { id:'bard', emoji:'🧝', name:'Эльф-бард', archetype:'Человек-оркестр' },
+  { id:'rogue', emoji:'🗡️', name:'Полурослик-плут', archetype:'Мастер дедлайнов' },
+  { id:'seer', emoji:'🧙', name:'Дроу-провидец', archetype:'Наблюдатель' },
+  { id:'tinker', emoji:'⚙️', name:'Гном-изобретатель', archetype:'Генератор идей' },
+  { id:'warrior', emoji:'⚔️', name:'Человек-воин', archetype:'Исполнитель' },
+  { id:'diplomat', emoji:'🌙', name:'Тифлинг-дипломат', archetype:'Переговорщик' },
 ];
 
 const questions = [
@@ -595,58 +474,20 @@ function computeResult() {
 
 function renderResult() {
   const hero = computeResult();
-  const card = document.getElementById('heroCard');
+  const img = document.getElementById('heroCardImg');
 
-  card.classList.remove('active');
-  renderCard(hero);
-  card.classList.add('active');
+  img.classList.remove('active');
+  img.src = heroImagePath(hero.id);
+  img.alt = hero.name;
 
-  card.style.animation = 'none';
-  void card.offsetWidth;
-  card.style.animation = '';
-}
-
-function renderCard(hero) {
-  let rankColor = 'var(--muted)';
-  if (hero.rank === 'SS') rankColor = 'var(--gold)';
-  if (hero.rank === 'S')  rankColor = 'var(--accent)';
-
-  const badge = document.getElementById('rankBadge');
-  badge.innerHTML = `${hero.rank}<small>${hero.rankLabel}</small>`;
-  badge.style.color = rankColor;
-  badge.style.borderColor = rankColor === 'var(--muted)' ? 'var(--border)' : rankColor;
-  badge.style.boxShadow = `0 4px 14px ${hero.rank === 'SS' ? 'rgba(217, 154, 30, 0.3)' : 'var(--accent-glow)'}`;
-  badge.style.fontSize = '20px';
-
-  const portrait = document.getElementById('portrait');
-  portrait.innerHTML = `<img class="single-img" src="${heroImagePath(hero.id)}" alt="${hero.name}">`;
-
-  document.getElementById('heroName').textContent = hero.name;
-  document.getElementById('heroRole').textContent = hero.archetype;
-
-  const statsEl = document.getElementById('stats');
-  statsEl.innerHTML = '';
-  Object.entries(hero.stats).forEach(([label, value], i) => {
-    const row = document.createElement('div');
-    row.className = 'stat';
-    row.innerHTML = `
-      <span class="stat-label">${label}</span>
-      <div class="bar"><div class="bar-fill" style="width:${value*10}%;animation-delay:${i*0.1}s"></div></div>
-      <span class="stat-val">${value}</span>`;
-    statsEl.appendChild(row);
-  });
-
-  document.getElementById('heroDesc').textContent = hero.desc;
-
-  const stars = { 'SS': 5, 'S': 4, 'A': 3 }[hero.rank] || 0;
-  document.getElementById('cardFooter').textContent =
-    ('★ '.repeat(stars)).trim() + ' · МОЙ СОЮЗНИК · 2026';
+  void img.offsetWidth;
+  img.classList.add('active');
 }
 
 document.getElementById('againBtn').addEventListener('click', () => {
   state.currentQ = 0;
   state.totals = {};
-  document.getElementById('heroCard').classList.remove('active');
+  document.getElementById('heroCardImg').classList.remove('active');
   showOnly('startView');
 });
 
@@ -659,9 +500,7 @@ function renderGrid() {
     tile.type = 'button';
     tile.className = 'hero-tile';
     tile.innerHTML = `
-      <span class="tile-img-wrap">
-        <img class="tile-img" src="${heroImagePath(h.id)}" alt="${h.name}">
-      </span>
+      <span class="emoji">${h.emoji}</span>
       <h3>${h.name}</h3>
       <p>${h.archetype}</p>`;
     tile.addEventListener('click', () => {
