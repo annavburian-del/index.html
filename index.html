@@ -419,41 +419,29 @@ function heroImagePath(id){
   return `${HERO_IMG_BASE}${id}.jpeg`;
 }
 
-function attachImgFallbacks(root = document){
-  root.querySelectorAll('img[data-fallback]').forEach(img => {
-    img.onerror = () => {
-      const span = document.createElement('span');
-      if (img.classList.contains('tile-img')) span.className = 'emoji';
-      else span.className = 'single-emoji';
-      span.textContent = img.dataset.fallback || '';
-      img.replaceWith(span);
-    };
-  });
-}
-
 /* ========== ДАННЫЕ ========== */
 const heroes = [
-  { id:'bard', emoji:'🧝', name:'Эльф-бард', archetype:'Человек-оркестр',
+  { id:'bard', name:'Эльф-бард', archetype:'Человек-оркестр',
     rank:'S', rankLabel:'эпический',
     desc:'Делаю всё сразу: играю, говорю, веду. Многозадачность - моя стихия.',
     stats:{'Сила':5,'Ум':10,'Харизма':9,'Скорость':6} },
-  { id:'rogue', emoji:'🗡️', name:'Полурослик-плут', archetype:'Мастер дедлайнов',
+  { id:'rogue', name:'Полурослик-плут', archetype:'Мастер дедлайнов',
     rank:'A', rankLabel:'редкий',
     desc:'Включаюсь в последний момент и вытаскиваю проект. Адреналин - моё топливо.',
     stats:{'Сила':4,'Ум':10,'Харизма':5,'Скорость':10} },
-  { id:'seer', emoji:'🧙', name:'Дроу-провидец', archetype:'Наблюдатель',
+  { id:'seer', name:'Дроу-провидец', archetype:'Наблюдатель',
     rank:'SS', rankLabel:'легендарный',
     desc:'Молчу, смотрю, знаю. Замечаю то, что пропускают другие.',
     stats:{'Сила':4,'Ум':10,'Харизма':7,'Скорость':5} },
-  { id:'tinker', emoji:'⚙️', name:'Гном-изобретатель', archetype:'Генератор идей',
+  { id:'tinker', name:'Гном-изобретатель', archetype:'Генератор идей',
     rank:'S', rankLabel:'эпический',
     desc:'Идей больше, чем времени. Создам из ничего что угодно.',
     stats:{'Сила':6,'Ум':10,'Харизма':5,'Скорость':6} },
-  { id:'warrior', emoji:'⚔️', name:'Человек-воин', archetype:'Исполнитель',
+  { id:'warrior', name:'Человек-воин', archetype:'Исполнитель',
     rank:'A', rankLabel:'редкий',
     desc:'Сказано - сделано. На мне держится любой проект и любая команда.',
     stats:{'Сила':9,'Ум':10,'Харизма':4,'Скорость':7} },
-  { id:'diplomat', emoji:'🌙', name:'Тифлинг-дипломат', archetype:'Переговорщик',
+  { id:'diplomat', name:'Тифлинг-дипломат', archetype:'Переговорщик',
     rank:'SS', rankLabel:'легендарный',
     desc:'Договорюсь с кем угодно. Решаю конфликты до того, как они начнутся.',
     stats:{'Сила':3,'Ум':10,'Харизма':10,'Скорость':5} },
@@ -631,12 +619,7 @@ function renderCard(hero) {
   badge.style.fontSize = '20px';
 
   const portrait = document.getElementById('portrait');
-  portrait.innerHTML = `
-    <img class="single-img"
-         src="${heroImagePath(hero.id)}"
-         alt="${hero.name}"
-         data-fallback="${hero.emoji}">`;
-  attachImgFallbacks(portrait);
+  portrait.innerHTML = `<img class="single-img" src="${heroImagePath(hero.id)}" alt="${hero.name}">`;
 
   document.getElementById('heroName').textContent = hero.name;
   document.getElementById('heroRole').textContent = hero.archetype;
@@ -677,14 +660,10 @@ function renderGrid() {
     tile.className = 'hero-tile';
     tile.innerHTML = `
       <span class="tile-img-wrap">
-        <img class="tile-img"
-             src="${heroImagePath(h.id)}"
-             alt="${h.name}"
-             data-fallback="${h.emoji}">
+        <img class="tile-img" src="${heroImagePath(h.id)}" alt="${h.name}">
       </span>
       <h3>${h.name}</h3>
       <p>${h.archetype}</p>`;
-    attachImgFallbacks(tile);
     tile.addEventListener('click', () => {
       state.totals = { [h.id]: 100 };
       showOnly('resultView');
