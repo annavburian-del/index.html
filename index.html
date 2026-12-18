@@ -7,18 +7,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg: #17224d;
+    --bg: #FFF0D4;
     --surface: #fff7e6;
     --surface-hover: #ffefd2;
     --accent: #e8792e;
     --accent-bright: #f28c3a;
     --accent-glow: rgba(232, 121, 46, 0.35);
-    --text-light: #fff8e8;
-    --text-muted-light: #b8c4e0;
-    --text-dark: #1f2a44;
-    --muted-dark: #6f6252;
-    --border-dark: #6b4a2f;
+    --text: #1f2a44;
+    --muted: #6f6252;
+    --border: #d8b98a;
+    --border-strong: #6b4a2f;
     --blue: #5f73b3;
+    --glow-blue: #838abd;
     --font-main: 'Barlow', 'DIN PT', 'DIN Alternate', -apple-system, sans-serif;
   }
 
@@ -26,8 +26,8 @@
 
   body{
     min-height:100vh;
-    background: #17224d;
-    color: var(--text-light);
+    background: var(--bg);
+    color: var(--text);
     font-family: var(--font-main);
     display:flex;align-items:center;justify-content:center;padding:24px;
   }
@@ -38,23 +38,24 @@
 
   #startView h1, #selectView h1 {
     font-size: clamp(24px,5vw,36px); text-align:center; font-weight:800;
-    letter-spacing:-.02em; text-transform:uppercase; color: var(--text-light);
+    letter-spacing:-.02em; text-transform:uppercase; color: var(--text);
   }
   #startView h1 span, #selectView h1 span {
     color: var(--accent); text-shadow: 0 0 24px var(--accent-glow);
   }
 
   .sub{
-    text-align:center;color:var(--text-muted-light);margin:10px auto 32px;
+    text-align:center;color:var(--muted);margin:10px auto 32px;
     font-size:16px;max-width:460px;font-weight:400;
   }
 
   .actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 
   .btn{
+    display:inline-flex; align-items:center; justify-content:center;
     padding:14px 28px;border-radius:12px;border:none;font-size:14px;font-weight:600;
     cursor:pointer;transition:.2s;font-family:inherit;text-transform:uppercase;
-    letter-spacing:1px;
+    letter-spacing:1px; text-decoration:none;
   }
 
   .btn-primary{
@@ -67,25 +68,25 @@
   }
 
   .btn-ghost{
-    background: rgba(255,255,255,.08); color: var(--text-light);
-    border: 1.5px solid rgba(255,255,255,.25);
+    background: var(--surface); color: var(--text);
+    border: 1.5px solid var(--border-strong);
   }
   .btn-ghost:hover{
     border-color: var(--accent); color: var(--accent);
-    background: rgba(255,255,255,.12);
+    background: var(--surface-hover); transform: translateY(-2px);
   }
 
   .manual-link{ text-align: center; margin-top: 24px; }
 
   .link-btn{
-    background: none; border: none; color: var(--text-muted-light); font-family: inherit;
+    background: none; border: none; color: var(--muted); font-family: inherit;
     font-size: 13px; cursor: pointer; text-decoration: underline;
     text-decoration-color: transparent; transition: .2s; letter-spacing: .5px;
   }
   .link-btn:hover{ color: var(--accent); text-decoration-color: var(--accent); }
 
   .back-link{
-    display: inline-block; background:none; border:none; color:var(--text-muted-light);
+    display: inline-block; background:none; border:none; color:var(--muted);
     font-family:inherit; font-size:13px; cursor:pointer; margin-bottom:18px;
     transition:.2s; letter-spacing:.5px;
   }
@@ -95,14 +96,14 @@
   .quiz-header{ margin-bottom: 28px; }
 
   .quiz-counter{
-    text-align: center; color: var(--text-muted-light); font-size: 13px;
+    text-align: center; color: var(--muted); font-size: 13px;
     font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
     margin-bottom: 14px;
   }
   .quiz-counter span:first-child{ color: var(--accent); }
 
   .quiz-progress{
-    height: 6px; background: rgba(255,255,255,.15); border-radius: 3px; overflow: hidden;
+    height: 6px; background: #e2c69a; border-radius: 3px; overflow: hidden;
   }
   .quiz-progress-fill{
     height: 100%; background: var(--accent); border-radius: 3px;
@@ -113,11 +114,11 @@
 
   .quiz-card{
     background: var(--surface);
-    border: 2px solid var(--border-dark);
+    border: 2px solid var(--border-strong);
     border-radius: 20px;
     padding: 32px 28px;
-    box-shadow: 0 20px 50px -24px rgba(0, 0, 0, .6);
-    color: var(--text-dark);
+    box-shadow: 0 20px 50px -24px rgba(74, 44, 26, .45);
+    color: var(--text);
   }
 
   .quiz-card.slide-out{ animation: slideOut .22s ease forwards; }
@@ -129,7 +130,7 @@
   .quiz-question{
     font-size: clamp(18px,3vw,22px);
     font-weight: 700; line-height: 1.35;
-    margin-bottom: 24px; letter-spacing: -.01em; color: var(--text-dark);
+    margin-bottom: 24px; letter-spacing: -.01em; color: var(--text);
   }
 
   .quiz-answers{ display: flex; flex-direction: column; gap: 10px; }
@@ -141,7 +142,7 @@
     border-left: 3px solid #d8b98a;
     border-radius: 10px;
     padding: 16px 20px;
-    color: var(--text-dark);
+    color: var(--text);
     font-family: inherit; font-size: 15px; font-weight: 500;
     text-align: left; cursor: pointer;
     transition: .2s;
@@ -153,7 +154,7 @@
     background: var(--surface-hover);
     transform: translateX(6px);
     box-shadow: 0 6px 20px -8px var(--accent-glow);
-    color: var(--text-dark);
+    color: var(--text);
   }
 
   /* АНАЛИЗ */
@@ -167,7 +168,7 @@
 
   .spinner{
     width: 64px; height: 64px;
-    border: 3px solid rgba(255,255,255,.15);
+    border: 3px solid #e2c69a;
     border-top-color: var(--accent);
     border-radius: 50%;
     animation: spin 1s linear infinite;
@@ -176,7 +177,7 @@
   @keyframes spin{ to{ transform: rotate(360deg); } }
 
   .analyzing-text{
-    font-size: 15px; color: var(--text-muted-light); font-weight: 600;
+    font-size: 15px; color: var(--muted); font-weight: 600;
     letter-spacing: 1px; text-transform: uppercase;
   }
 
@@ -197,10 +198,10 @@
 
   .hero-tile{
     background:var(--surface);
-    border:1.5px solid var(--border-dark);border-radius:16px;
-    padding:24px 16px;cursor:pointer;text-align:center;color:var(--text-dark);font-family:inherit;
+    border:1.5px solid var(--border-strong);border-radius:16px;
+    padding:24px 16px;cursor:pointer;text-align:center;color:var(--text);font-family:inherit;
     transition:.25s ease;
-    box-shadow: 0 12px 28px -20px rgba(0,0,0,.6);
+    box-shadow: 0 12px 28px -20px rgba(74,44,26,.45);
   }
 
   .hero-tile:hover{
@@ -211,8 +212,8 @@
 
   .hero-tile .emoji{font-size:44px;display:block;margin-bottom:12px;}
 
-  .hero-tile h3{font-size:16px;font-weight:600;margin-bottom:6px;letter-spacing:.5px;color:var(--text-dark)}
-  .hero-tile p{font-size:13px;color:var(--muted-dark);text-transform:uppercase;letter-spacing:1px;font-weight:500}
+  .hero-tile h3{font-size:16px;font-weight:600;margin-bottom:6px;letter-spacing:.5px;color:var(--text)}
+  .hero-tile p{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:500}
 
   /* РЕЗУЛЬТАТ */
   #resultView {
@@ -221,18 +222,30 @@
     gap: 24px;
   }
 
-  .hero-card-img{
+  .hero-card-frame{
+    position: relative;
+    display: none;
     width: 380px;
     max-width: 100%;
-    height: auto;
-    border-radius: 20px;
-    box-shadow: 0 25px 60px -18px rgba(0,0,0,.75);
-    display: none;
+    border-radius: 22px;
+    padding: 14px;
+    background: rgba(131, 138, 189, 0.12);
+    box-shadow:
+      0 0 0 1px rgba(131, 138, 189, 0.35),
+      0 0 80px 12px rgba(131, 138, 189, 0.55),
+      0 0 160px 40px rgba(131, 138, 189, 0.25);
   }
 
-  .hero-card-img.active{
+  .hero-card-frame.active{
     display: block;
     animation: cardIn .6s cubic-bezier(.2,1.2,.4,1);
+  }
+
+  .hero-card-img{
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
   }
 
   @keyframes cardIn{
@@ -240,14 +253,9 @@
     to{opacity:1; transform:none}
   }
 
-  .screenshot-tip{
-    display:flex;align-items:center;gap:12px;
-    background: rgba(255,255,255,.08);
-    border:1.5px solid rgba(255,255,255,.2);
-    padding:12px 20px;border-radius:12px;font-size:13px;
-    color:var(--text-muted-light);max-width:360px;font-weight:500;
+  .result-actions{
+    display:flex; gap:12px; flex-wrap:wrap; justify-content:center;
   }
-  .screenshot-tip .icon{font-size:20px;color:var(--accent)}
 </style>
 </head>
 <body>
@@ -285,14 +293,14 @@
 
   <!-- РЕЗУЛЬТАТ: ТОЛЬКО КАРТИНКА -->
   <div id="resultView">
-    <img class="hero-card-img" id="heroCardImg" alt="">
-
-    <div class="actions">
-      <button class="btn btn-ghost" id="againBtn" type="button">← Пройти заново</button>
+    <div class="hero-card-frame" id="heroCardFrame">
+      <img class="hero-card-img" id="heroCardImg" alt="">
     </div>
-    <div class="screenshot-tip">
-      <span class="icon">📸</span>
-      <span>Сделай скриншот карточки и покажи в комментариях ;)</span>
+
+    <div class="result-actions">
+      <a class="btn btn-ghost" id="openBtn" target="_blank" rel="noopener">Открыть</a>
+      <a class="btn btn-ghost" id="downloadBtn" download>Скачать ↓</a>
+      <button class="btn btn-primary" id="againBtn" type="button">← Пройти заново</button>
     </div>
   </div>
 
@@ -308,8 +316,6 @@
 
 <script>
 /* ========== КАРТИНКИ ========== */
-// Файлы лежат рядом с index.html: warrior.jpeg, diplomat.jpeg, rogue.jpeg, seer.jpeg, tinker.jpeg, bard.jpeg
-// Если в папке — поменяй на 'images/' например.
 const HERO_IMG_BASE = '';
 
 function heroImagePath(id){
@@ -474,20 +480,29 @@ function computeResult() {
 
 function renderResult() {
   const hero = computeResult();
+  const frame = document.getElementById('heroCardFrame');
   const img = document.getElementById('heroCardImg');
+  const openBtn = document.getElementById('openBtn');
+  const downloadBtn = document.getElementById('downloadBtn');
 
-  img.classList.remove('active');
-  img.src = heroImagePath(hero.id);
+  const path = heroImagePath(hero.id);
+
+  frame.classList.remove('active');
+  img.src = path;
   img.alt = hero.name;
 
-  void img.offsetWidth;
-  img.classList.add('active');
+  openBtn.href = path;
+  downloadBtn.href = path;
+  downloadBtn.setAttribute('download', `${hero.id}.jpeg`);
+
+  void frame.offsetWidth;
+  frame.classList.add('active');
 }
 
 document.getElementById('againBtn').addEventListener('click', () => {
   state.currentQ = 0;
   state.totals = {};
-  document.getElementById('heroCardImg').classList.remove('active');
+  document.getElementById('heroCardFrame').classList.remove('active');
   showOnly('startView');
 });
 
